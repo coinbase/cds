@@ -466,6 +466,7 @@ reason. Both native sinks leave them out through `accepts`, so they are neither 
 in the generated enums, and the run prints the list. The whole-library test keeps it exact: every
 entry must still fail to convert and nothing else may fail. The fix is in Figma; once the construct
 is flattened and the entry removed, the illustration joins the next sync by backfill. Today:
+`heroSquare/mcLoad` (65 masks of two shapes each: a union clip neither converter expresses exactly),
 `spotRectangle/insto` (a mask with a black cut-out: clips cannot subtract) and `spotSquare/lowRisk`
 (a mask of three shapes: a union clip neither converter expresses exactly).
 
@@ -473,9 +474,9 @@ is flattened and the entry removed, the illustration joins the next sync by back
 leaves out. aapt2 caps a resource string at `MAX_PATH_DATA` (32,767) characters and Compose crashed
 loading a longer `android:pathData`, so `toVectorDrawable` refuses such a path and the Android sink
 skips the listed illustrations while iOS ships them; the whole-library test checks each entry still
-exceeds the limit. Today: `heroSquare/arrowsUpDown` (a 67,990-character path) and `heroSquare/mcLoad`
-(71,551), both removed from the Android package in mobile-skunkworks `3917156368`. The longest path
-that ships is 30,006 characters.
+exceeds the limit. Today the list is empty: `heroSquare/arrowsUpDown` (once a 67,990-character path)
+was simplified in Figma (its longest path is now 16,450 characters), and `heroSquare/mcLoad` moved to
+the not-exportable list above when its art changed. The longest path that ships is 30,006 characters.
 
 **`<use>` elements.** svgo's `reusePaths` turns repeated identical paths into one `<path>` in
 `<defs>` and `<use>` elements (the `insto*` illustrations). Vector drawables have no equivalent, so
