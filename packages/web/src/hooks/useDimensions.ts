@@ -220,7 +220,13 @@ export const useDimensions = <T extends HTMLElement>({
 
     observe(null);
 
-    return () => unobserve();
+    return () => {
+      unobserve();
+      // Drop the disconnected observer. A ref callback re-attach (StrictMode, or a React <Activity>
+      // reveal) runs `observe` before this effect re-runs and would otherwise revive it, leaking an
+      // observer that outlives every cleanup and reports 0×0 while the tree is hidden.
+      observerRef.current = null;
+    };
   }, [breakpoints, useBorderBoxSize, observe, unobserve, updateOnBreakpointChange, polyfill]);
 
   return { ref, ...state, observe, unobserve };
