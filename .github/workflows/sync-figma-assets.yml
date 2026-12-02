@@ -1,8 +1,9 @@
 name: Sync Figma Assets
 
 # Syncs icons and illustrations from Figma and pushes a branch for each. An engineer opens the PR,
-# does the manual visreg check and merges it; nothing is merged automatically. Squash-merge: the
-# workflow's commits are not signed.
+# does the manual visreg check and merges it; nothing is merged automatically. The workflow makes
+# its commits through the GitHub API (tools/ci/signedCommit.mjs), which signs them with the workflow
+# token; the protected branches only accept signed commits.
 #
 # The sync scripts only write files, the version plan and a report (SYNC_REPORT_PATH). The workflow
 # commits them on a `<target>/YYYY-MM-DD` branch, pushes, and posts one Slack message per target
@@ -152,6 +153,7 @@ jobs:
         id: push
         if: steps.report.outputs.found == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           TARGET: ${{ matrix.target }}
         run: |
           git status --short
@@ -163,10 +165,9 @@ jobs:
           render="yarn tsx libs/figma-api/src/renderSyncReportCli.ts"
           git checkout -B "${SYNC_BRANCH}"
           git add -A
-          git commit -m "$(${render} commit-title "${SYNC_REPORT_PATH}" --date "${SYNC_DATE}")"
-          # A rerun on the same day replaces the earlier push; the lease needs the remote branch fetched.
-          git fetch origin "+refs/heads/${SYNC_BRANCH}:refs/remotes/origin/${SYNC_BRANCH}" 2> /dev/null || true
-          git push --force-with-lease origin "${SYNC_BRANCH}"
+          # A rerun on the same day starts the branch again, as the forced push it replaces did.
+          node tools/ci/signedCommit.mjs --branch "${SYNC_BRANCH}" --reset-branch \
+            --message "$(${render} commit-title "${SYNC_REPORT_PATH}" --date "${SYNC_DATE}")"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Release the package
@@ -174,6 +175,7 @@ jobs:
         if: steps.push.outputs.pushed == 'true' && steps.report.outputs.changed == 'true' && steps.report.outputs.breaking == 'false'
         env:
           BRANCH: ${{ env.SYNC_BRANCH }}
+          GH_TOKEN: ${{ github.token }}
           TARGET: ${{ matrix.target }}
         run: |
           git checkout -B "${BRANCH}" "origin/${BRANCH}"
@@ -199,8 +201,7 @@ jobs:
             echo "Nothing to release."
             exit 0
           fi
-          git commit -m "chore: release ${TARGET}"
-          git push --force-with-lease origin "${BRANCH}"
+          node tools/ci/signedCommit.mjs --branch "${BRANCH}" --message "chore: release ${TARGET}"
 
       - name: Link to open the pull request
         id: compare
