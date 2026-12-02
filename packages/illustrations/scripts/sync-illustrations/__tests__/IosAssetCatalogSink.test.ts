@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { androidNotExportableList } from '../artifacts/nativeSvg';
 import type { Illustration } from '../illustration';
 import { AndroidVectorDrawableSink } from '../sinks/AndroidVectorDrawableSink';
 import { IosAssetCatalogSink, renderNameEnum, swiftCaseName } from '../sinks/IosAssetCatalogSink';
@@ -148,13 +149,20 @@ describe('the not-exportable list', () => {
   });
 
   it('leaves the Android-only list out of the Android sink alone', () => {
-    const oversized = { ...illustrations[0], type: 'heroSquare', name: 'mcLoad' };
-    expect(sink.accepts(oversized)).toBe(true);
-    const android = new AndroidVectorDrawableSink({
-      drawableDir: path.join(dir, 'res/drawable'),
-      kotlinDir: path.join(dir, 'kotlin'),
-    });
-    expect(android.accepts(oversized)).toBe(false);
+    // The list is empty while no illustration is over the Android limit, so the test adds an entry.
+    const androidOnly = androidNotExportableList as Record<string, string>;
+    const oversized = { ...illustrations[0], type: 'heroSquare', name: 'oversizedPath' };
+    androidOnly['heroSquare/oversizedPath'] = 'one path over the Android resource string limit';
+    try {
+      expect(sink.accepts(oversized)).toBe(true);
+      const android = new AndroidVectorDrawableSink({
+        drawableDir: path.join(dir, 'res/drawable'),
+        kotlinDir: path.join(dir, 'kotlin'),
+      });
+      expect(android.accepts(oversized)).toBe(false);
+    } finally {
+      delete androidOnly['heroSquare/oversizedPath'];
+    }
   });
 });
 

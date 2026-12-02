@@ -181,6 +181,8 @@ export const approximationSummary = () =>
  * is removed.
  */
 export const notExportableList: Readonly<Record<string, string>> = {
+  'heroSquare/mcLoad':
+    '65 masks of two shapes each (a path and a <use>); a clip of several shapes is a union neither converter expresses exactly',
   'spotRectangle/insto':
     'a mask of a white shape with a black cut-out; clips can only add shapes, never subtract one',
   'spotSquare/lowRisk':
@@ -193,11 +195,7 @@ export const notExportableList: Readonly<Record<string, string>> = {
  * (mobile-skunkworks removed these two in `3917156368`); `toVectorDrawable` refuses such a path, so
  * an entry here is stale as soon as the art is simplified in Figma.
  */
-export const androidNotExportableList: Readonly<Record<string, string>> = {
-  'heroSquare/arrowsUpDown':
-    'one path of 67,990 characters, over the Android resource string limit',
-  'heroSquare/mcLoad': 'one path of 71,551 characters, over the Android resource string limit',
-};
+export const androidNotExportableList: Readonly<Record<string, string>> = {};
 
 /** Whether the sink for `platform` exports the illustration; false for the lists above. */
 export const isNativelyExportable = (
