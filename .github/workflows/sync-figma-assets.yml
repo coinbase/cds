@@ -191,6 +191,9 @@ jobs:
               grep -vxF "${TARGET}" || true)
             if [ -n "${others}" ]; then git checkout HEAD -- "${plan}"; fi
           done
+          # nx release writes the changelog without the blank lines between nested headings, which
+          # the format check of the pull request rejects (it hits every sync with grouped entries).
+          yarn prettier --write "packages/${TARGET}/CHANGELOG.md"
           git add -u
           if git diff --cached --quiet; then
             echo "Nothing to release."
