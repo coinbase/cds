@@ -1,3 +1,111 @@
+## 4.53.0 (2026-12-03)
+
+### 🚀 Features
+
+- Publish illustrations 2026-12-03
+
+  ##### ⭐️ Updated (86)
+
+  ###### Pictogram (11)
+  - baseDoor
+  - baseErrorSmall
+  - baseLocationSmall
+  - baseSignin
+  - bigBtcSend
+  - coinbaseUnlockOffers
+  - congratulations
+  - hardwareWallet
+  - podium
+  - robot
+  - tokenSales
+
+  ###### HeroSquare (28)
+  - baseCreatorCoin
+  - baseErrorButterfly
+  - chickenFishSystemError
+  - coinbaseOneZeroPromotion
+  - congratulationsOnEarningCrypto
+  - cryptoEconomy
+  - cryptoPortfolioUsdc
+  - discardAssets
+  - earnCryptoInterest
+  - earnMore
+  - engagement
+  - gamer
+  - graphChartTrading
+  - instoOnChain
+  - instoPrimeStaking
+  - ledgerAccess
+  - ledgerPlugin
+  - lightningNetworkTransfer
+  - optInPushNotificationsEmail
+  - oracle
+  - primeDeFi
+  - primeEarn
+  - primeStaking
+  - public
+  - quest
+  - taxesDetails
+  - tradingPerpetualsUsdc
+  - walletAsset
+
+  ###### SpotIcon (1)
+  - walletAsAServiceProduct
+
+  ###### SpotRectangle (25)
+  - bridging
+  - cbbtc
+  - cbEth
+  - clawMachinePig
+  - connectWalletTutorial
+  - decentralization
+  - digitalCollectibles
+  - graphChartTrading
+  - insto
+  - instoPrimeStaking
+  - leadingProtocol
+  - leadingProtocolMorpho
+  - ledgerFailed
+  - ledgerSignatureRejected
+  - primeDeFi
+  - primeEarn
+  - primeStaking
+  - ratMigration
+  - ratMigrationerror
+  - secureAndTrusted
+  - secureGlobalTransactions
+  - sendCryptoFaster
+  - stressTestedColdStorage
+  - tokenSales
+  - trendingHotAssets
+
+  ###### SpotSquare (21)
+  - baseCheckMedium
+  - baseDecentralizationMedium
+  - baseSendMedium
+  - baseUsdcMedium
+  - bigBtc
+  - coinbaseUnlockOffers
+  - collectingNfts
+  - cryptoAndMore
+  - cryptoEconomyArrows
+  - documentCertified
+  - earnInterestOnCryptocurrency
+  - freeBtc
+  - giftBoxCrypto
+  - instoPixDeposits
+  - pixBankDeposits
+  - pixDeposits
+  - primeDeFi
+  - primeEarn
+  - starToken
+  - swapEth
+  - switchReward
+
+### 🩹 Fixes
+
+- Add a machine-readable report to the icons and illustrations syncs, and a Sync Figma Assets workflow that runs them and opens a pull request. Set `SYNC_REPORT_PATH` to write a JSON report of the changes and of the assets the sync rejected, with a Figma link and a fix for each. `sync-icons` now collects every malformed icon set instead of stopping at the first, and skips them rather than failing the sync. Internal tooling only; the published `esm`/`dts` output is unchanged for consumers.
+
 ## 4.52.0 (2026-12-01)
 
 ### 🚀 Features
