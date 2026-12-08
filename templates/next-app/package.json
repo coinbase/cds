@@ -15,7 +15,7 @@
     "@coinbase/cds-illustrations": "^4",
     "@coinbase/cds-web": "^9",
     "framer-motion": "^10",
-    "next": "15.4.8",
+    "next": "15.5.29",
     "react": "19.1.2",
     "react-dom": "19.1.2"
   },
