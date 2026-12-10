@@ -76,7 +76,8 @@
     "expo-modules-core": "patch:expo-modules-core@npm:3.0.29#.yarn/patches/expo-modules-core-npm-3.0.29-7b93dc0961.patch",
     "react-helmet-async": "^2.0.5",
     "minimatch": "^10.2.4",
-    "tar": "^7.5.12"
+    "tar": "^7.5.12",
+    "@xmldom/xmldom": "^0.8.15"
   },
   "resolutionComments": {
     "@types/react": "Forces a single version across all packages to prevent dual React types. Without this, dependencies like @docusaurus/types resolve a nested @types/react@18 which conflicts with React 19 types.",
@@ -90,7 +91,8 @@
     "expo-modules-core": "[Managed by CMR] Avoid initializing EXJavaScriptRuntimeManager runtimeFromBridge from the main thread on iOS to avoid JSI crash",
     "react-helmet-async": "Working around Nx graph resolution issue",
     "minimatch": "Request from Coinbase Security team to fix security vulnerability",
-    "tar": "Request from Coinbase Security team to fix security vulnerability"
+    "tar": "Request from Coinbase Security team to fix security vulnerability",
+    "@xmldom/xmldom": "Request from Coinbase Security team to fix security vulnerability. 0.8.15 carries the backported fixes for the 0.7/0.8 lines used by @expo/plist and svg2ttf."
   },
   "workspaces": [
     "actions/*",
@@ -191,7 +193,7 @@
     "prettier": "^3.6.2",
     "reassure": "^0.7.1",
     "shelljs": "^0.8.5",
-    "simple-git": "^3.19.1",
+    "simple-git": "^3.32.3",
     "stylelint": "^15.11.0",
     "stylelint-a11y": "^1.2.3",
     "stylelint-config-prettier": "^9.0.5",
