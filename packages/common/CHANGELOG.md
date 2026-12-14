@@ -1,3 +1,14 @@
+## 9.31.0 (2026-12-14)
+
+### 🚀 Features
+
+- Add medium (`size="m"`) variant to web Chip components (`Chip`, `MediaChip`, `InputChip`, `SelectChip`, `TabbedChips`) and `ChipSizeCommon` / `getMediaChipSpacingProps`, using `<Button size="m">` sizing tokens to match `<SearchInput size="m">` height (~48px).
+
+### 🧱 Updated Dependencies
+
+- Updated icons to 5.27.1
+- Updated illustrations to 4.52.1
+
 ## 9.30.1 (2026-11-10)
 
 ### 🩹 Fixes
