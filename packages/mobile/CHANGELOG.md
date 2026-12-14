@@ -1,3 +1,10 @@
+## 9.31.0 (2026-12-14)
+
+### 🧱 Updated Dependencies
+
+- Updated icons to 5.27.1
+- Updated illustrations to 4.52.1
+
 ## 9.30.1 (2026-11-10)
 
 ### 🩹 Fixes
