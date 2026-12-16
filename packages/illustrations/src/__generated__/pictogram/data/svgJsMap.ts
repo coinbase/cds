@@ -16,6 +16,11 @@ const svgJsMap = {
     dark: () => require('../svgJs/cjs/dark/accountsNavigation-7.js').content,
     themeable: () => require('../svgJs/cjs/themeable/accountsNavigation-7.js').content,
   },
+  accountUnderReview: {
+    light: () => require('../svgJs/cjs/light/accountUnderReview-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/accountUnderReview-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/accountUnderReview-0.js').content,
+  },
   accreditedInvestor: {
     light: () => require('../svgJs/cjs/light/accreditedInvestor-1.js').content,
     dark: () => require('../svgJs/cjs/dark/accreditedInvestor-1.js').content,
@@ -757,9 +762,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/baseDiamondTrophy-1.js').content,
   },
   baseDoor: {
-    light: () => require('../svgJs/cjs/light/baseDoor-1.js').content,
-    dark: () => require('../svgJs/cjs/dark/baseDoor-1.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/baseDoor-1.js').content,
+    light: () => require('../svgJs/cjs/light/baseDoor-2.js').content,
+    dark: () => require('../svgJs/cjs/dark/baseDoor-2.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/baseDoor-2.js').content,
   },
   baseEarnedBadge: {
     light: () => require('../svgJs/cjs/light/baseEarnedBadge-0.js').content,
@@ -777,9 +782,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/baseErrorButterflySmall-0.js').content,
   },
   baseErrorSmall: {
-    light: () => require('../svgJs/cjs/light/baseErrorSmall-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/baseErrorSmall-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/baseErrorSmall-0.js').content,
+    light: () => require('../svgJs/cjs/light/baseErrorSmall-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/baseErrorSmall-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/baseErrorSmall-1.js').content,
   },
   baseExchange: {
     light: () => require('../svgJs/cjs/light/baseExchange-1.js').content,
@@ -822,9 +827,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/baseLoadingSmall-1.js').content,
   },
   baseLocationSmall: {
-    light: () => require('../svgJs/cjs/light/baseLocationSmall-1.js').content,
-    dark: () => require('../svgJs/cjs/dark/baseLocationSmall-1.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/baseLocationSmall-1.js').content,
+    light: () => require('../svgJs/cjs/light/baseLocationSmall-2.js').content,
+    dark: () => require('../svgJs/cjs/dark/baseLocationSmall-2.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/baseLocationSmall-2.js').content,
   },
   baseLogo: {
     light: () => require('../svgJs/cjs/light/baseLogo-4.js').content,
@@ -917,9 +922,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/baseSendSmall-1.js').content,
   },
   baseSignin: {
-    light: () => require('../svgJs/cjs/light/baseSignin-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/baseSignin-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/baseSignin-0.js').content,
+    light: () => require('../svgJs/cjs/light/baseSignin-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/baseSignin-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/baseSignin-1.js').content,
   },
   baseSmile: {
     light: () => require('../svgJs/cjs/light/baseSmile-1.js').content,
@@ -947,9 +952,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/baseTile-1.js').content,
   },
   bigBtcSend: {
-    light: () => require('../svgJs/cjs/light/bigBtcSend-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/bigBtcSend-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/bigBtcSend-0.js').content,
+    light: () => require('../svgJs/cjs/light/bigBtcSend-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/bigBtcSend-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/bigBtcSend-1.js').content,
   },
   bitcoin: {
     light: () => require('../svgJs/cjs/light/bitcoin-1.js').content,
@@ -1000,6 +1005,11 @@ const svgJsMap = {
     light: () => require('../svgJs/cjs/light/borrowNavigation-5.js').content,
     dark: () => require('../svgJs/cjs/dark/borrowNavigation-5.js').content,
     themeable: () => require('../svgJs/cjs/themeable/borrowNavigation-5.js').content,
+  },
+  borrowWalletRetail: {
+    light: () => require('../svgJs/cjs/light/borrowWalletRetail-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/borrowWalletRetail-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/borrowWalletRetail-0.js').content,
   },
   browser: {
     light: () => require('../svgJs/cjs/light/browser-3.js').content,
@@ -1197,9 +1207,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/coinbaseOneUnlimitedRewards-0.js').content,
   },
   coinbaseUnlockOffers: {
-    light: () => require('../svgJs/cjs/light/coinbaseUnlockOffers-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/coinbaseUnlockOffers-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/coinbaseUnlockOffers-0.js').content,
+    light: () => require('../svgJs/cjs/light/coinbaseUnlockOffers-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/coinbaseUnlockOffers-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/coinbaseUnlockOffers-1.js').content,
   },
   coinbaseWalletApp: {
     light: () => require('../svgJs/cjs/light/coinbaseWalletApp-6.js').content,
@@ -1257,9 +1267,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/complianceNavigation-1.js').content,
   },
   congratulations: {
-    light: () => require('../svgJs/cjs/light/congratulations-4.js').content,
-    dark: () => require('../svgJs/cjs/dark/congratulations-4.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/congratulations-4.js').content,
+    light: () => require('../svgJs/cjs/light/congratulations-5.js').content,
+    dark: () => require('../svgJs/cjs/dark/congratulations-5.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/congratulations-5.js').content,
   },
   connectNavigation: {
     light: () => require('../svgJs/cjs/light/connectNavigation-5.js').content,
@@ -1290,6 +1300,11 @@ const svgJsMap = {
     light: () => require('../svgJs/cjs/light/crypto101-4.js').content,
     dark: () => require('../svgJs/cjs/dark/crypto101-4.js').content,
     themeable: () => require('../svgJs/cjs/themeable/crypto101-4.js').content,
+  },
+  cryptoAndMoreRetail: {
+    light: () => require('../svgJs/cjs/light/cryptoAndMoreRetail-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/cryptoAndMoreRetail-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/cryptoAndMoreRetail-0.js').content,
   },
   cryptoCard: {
     light: () => require('../svgJs/cjs/light/cryptoCard-3.js').content,
@@ -1375,6 +1390,11 @@ const svgJsMap = {
     light: () => require('../svgJs/cjs/light/derivatives-0.js').content,
     dark: () => require('../svgJs/cjs/dark/derivatives-0.js').content,
     themeable: () => require('../svgJs/cjs/themeable/derivatives-0.js').content,
+  },
+  derivativesLoop: {
+    light: () => require('../svgJs/cjs/light/derivativesLoop-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/derivativesLoop-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/derivativesLoop-0.js').content,
   },
   derivativesNavigation: {
     light: () => require('../svgJs/cjs/light/derivativesNavigation-6.js').content,
@@ -1546,6 +1566,11 @@ const svgJsMap = {
     dark: () => require('../svgJs/cjs/dark/fiat-4.js').content,
     themeable: () => require('../svgJs/cjs/themeable/fiat-4.js').content,
   },
+  fiatDollars: {
+    light: () => require('../svgJs/cjs/light/fiatDollars-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/fiatDollars-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/fiatDollars-0.js').content,
+  },
   finance: {
     light: () => require('../svgJs/cjs/light/finance-3.js').content,
     dark: () => require('../svgJs/cjs/dark/finance-3.js').content,
@@ -1580,6 +1605,11 @@ const svgJsMap = {
     light: () => require('../svgJs/cjs/light/gasFees-5.js').content,
     dark: () => require('../svgJs/cjs/dark/gasFees-5.js').content,
     themeable: () => require('../svgJs/cjs/themeable/gasFees-5.js').content,
+  },
+  gauge: {
+    light: () => require('../svgJs/cjs/light/gauge-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/gauge-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/gauge-0.js').content,
   },
   gem: {
     light: () => require('../svgJs/cjs/light/gem-3.js').content,
@@ -1632,14 +1662,19 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/guideFiveThings-0.js').content,
   },
   hardwareWallet: {
-    light: () => require('../svgJs/cjs/light/hardwareWallet-5.js').content,
-    dark: () => require('../svgJs/cjs/dark/hardwareWallet-5.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/hardwareWallet-5.js').content,
+    light: () => require('../svgJs/cjs/light/hardwareWallet-6.js').content,
+    dark: () => require('../svgJs/cjs/dark/hardwareWallet-6.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/hardwareWallet-6.js').content,
   },
   helpCenterNavigation: {
     light: () => require('../svgJs/cjs/light/helpCenterNavigation-5.js').content,
     dark: () => require('../svgJs/cjs/dark/helpCenterNavigation-5.js').content,
     themeable: () => require('../svgJs/cjs/themeable/helpCenterNavigation-5.js').content,
+  },
+  helpCenterNavigationRetail: {
+    light: () => require('../svgJs/cjs/light/helpCenterNavigationRetail-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/helpCenterNavigationRetail-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/helpCenterNavigationRetail-0.js').content,
   },
   higherLimits: {
     light: () => require('../svgJs/cjs/light/higherLimits-3.js').content,
@@ -1961,6 +1996,11 @@ const svgJsMap = {
     dark: () => require('../svgJs/cjs/dark/listingFees-5.js').content,
     themeable: () => require('../svgJs/cjs/themeable/listingFees-5.js').content,
   },
+  listingFeesRetail: {
+    light: () => require('../svgJs/cjs/light/listingFeesRetail-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/listingFeesRetail-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/listingFeesRetail-0.js').content,
+  },
   locationUsa: {
     light: () => require('../svgJs/cjs/light/locationUsa-4.js').content,
     dark: () => require('../svgJs/cjs/dark/locationUsa-4.js').content,
@@ -2036,6 +2076,11 @@ const svgJsMap = {
     dark: () => require('../svgJs/cjs/dark/moneyEarn-3.js').content,
     themeable: () => require('../svgJs/cjs/themeable/moneyEarn-3.js').content,
   },
+  moneyEarnRetail: {
+    light: () => require('../svgJs/cjs/light/moneyEarnRetail-0.js').content,
+    dark: () => require('../svgJs/cjs/dark/moneyEarnRetail-0.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/moneyEarnRetail-0.js').content,
+  },
   moneySwift: {
     light: () => require('../svgJs/cjs/light/moneySwift-4.js').content,
     dark: () => require('../svgJs/cjs/dark/moneySwift-4.js').content,
@@ -2082,9 +2127,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/newshub-0.js').content,
   },
   newTradeError: {
-    light: () => require('../svgJs/cjs/light/newTradeError-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/newTradeError-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/newTradeError-0.js').content,
+    light: () => require('../svgJs/cjs/light/newTradeError-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/newTradeError-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/newTradeError-1.js').content,
   },
   newUserChecklistBuyCrypto: {
     light: () => require('../svgJs/cjs/light/newUserChecklistBuyCrypto-3.js').content,
@@ -2272,9 +2317,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/pluginBrowser-4.js').content,
   },
   podium: {
-    light: () => require('../svgJs/cjs/light/podium-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/podium-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/podium-0.js').content,
+    light: () => require('../svgJs/cjs/light/podium-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/podium-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/podium-1.js').content,
   },
   positiveReviews: {
     light: () => require('../svgJs/cjs/light/positiveReviews-3.js').content,
@@ -2367,9 +2412,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/riskStaking-3.js').content,
   },
   robot: {
-    light: () => require('../svgJs/cjs/light/robot-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/robot-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/robot-0.js').content,
+    light: () => require('../svgJs/cjs/light/robot-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/robot-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/robot-1.js').content,
   },
   rosettaNavigation: {
     light: () => require('../svgJs/cjs/light/rosettaNavigation-4.js').content,
@@ -2597,9 +2642,9 @@ const svgJsMap = {
     themeable: () => require('../svgJs/cjs/themeable/tokenBaskets-4.js').content,
   },
   tokenSales: {
-    light: () => require('../svgJs/cjs/light/tokenSales-0.js').content,
-    dark: () => require('../svgJs/cjs/dark/tokenSales-0.js').content,
-    themeable: () => require('../svgJs/cjs/themeable/tokenSales-0.js').content,
+    light: () => require('../svgJs/cjs/light/tokenSales-1.js').content,
+    dark: () => require('../svgJs/cjs/dark/tokenSales-1.js').content,
+    themeable: () => require('../svgJs/cjs/themeable/tokenSales-1.js').content,
   },
   trading: {
     light: () => require('../svgJs/cjs/light/trading-2.js').content,

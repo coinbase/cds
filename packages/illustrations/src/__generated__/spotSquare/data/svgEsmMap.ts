@@ -14,6 +14,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/accountsNavigation-0.js').then((m) => m.default as string),
   },
+  accountUnderReview: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/accountUnderReview-0.js').then((m) => m.default as string),
+  },
   addCard: {
     themeable: () => import('../svgJs/esm/themeable/addCard-5.js').then((m) => m.default as string),
   },
@@ -84,7 +88,7 @@ const svgEsmMap = {
   },
   baseCheckMedium: {
     themeable: () =>
-      import('../svgJs/esm/themeable/baseCheckMedium-0.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/baseCheckMedium-1.js').then((m) => m.default as string),
   },
   baseCheckTrophyMedium: {
     themeable: () =>
@@ -108,7 +112,7 @@ const svgEsmMap = {
   },
   baseDecentralizationMedium: {
     themeable: () =>
-      import('../svgJs/esm/themeable/baseDecentralizationMedium-0.js').then(
+      import('../svgJs/esm/themeable/baseDecentralizationMedium-1.js').then(
         (m) => m.default as string,
       ),
   },
@@ -208,7 +212,7 @@ const svgEsmMap = {
   },
   baseSendMedium: {
     themeable: () =>
-      import('../svgJs/esm/themeable/baseSendMedium-0.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/baseSendMedium-1.js').then((m) => m.default as string),
   },
   baseSwitch: {
     themeable: () =>
@@ -220,10 +224,10 @@ const svgEsmMap = {
   },
   baseUsdcMedium: {
     themeable: () =>
-      import('../svgJs/esm/themeable/baseUsdcMedium-0.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/baseUsdcMedium-1.js').then((m) => m.default as string),
   },
   bigBtc: {
-    themeable: () => import('../svgJs/esm/themeable/bigBtc-4.js').then((m) => m.default as string),
+    themeable: () => import('../svgJs/esm/themeable/bigBtc-5.js').then((m) => m.default as string),
   },
   blockchain: {
     themeable: () =>
@@ -241,6 +245,9 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/boostedCard-5.js').then((m) => m.default as string),
   },
+  borrow: {
+    themeable: () => import('../svgJs/esm/themeable/borrow-0.js').then((m) => m.default as string),
+  },
   borrowLimitsAddressed: {
     themeable: () =>
       import('../svgJs/esm/themeable/borrowLimitsAddressed-6.js').then((m) => m.default as string),
@@ -248,6 +255,10 @@ const svgEsmMap = {
   borrowWallet: {
     themeable: () =>
       import('../svgJs/esm/themeable/borrowWallet-4.js').then((m) => m.default as string),
+  },
+  borrowWalletRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/borrowWalletRetail-0.js').then((m) => m.default as string),
   },
   bridging: {
     themeable: () =>
@@ -389,7 +400,7 @@ const svgEsmMap = {
   },
   coinbaseUnlockOffers: {
     themeable: () =>
-      import('../svgJs/esm/themeable/coinbaseUnlockOffers-0.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/coinbaseUnlockOffers-1.js').then((m) => m.default as string),
   },
   coinFifty: {
     themeable: () =>
@@ -397,7 +408,7 @@ const svgEsmMap = {
   },
   collectingNfts: {
     themeable: () =>
-      import('../svgJs/esm/themeable/collectingNfts-4.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/collectingNfts-5.js').then((m) => m.default as string),
   },
   commerceAccounting: {
     themeable: () =>
@@ -443,7 +454,11 @@ const svgEsmMap = {
   },
   cryptoAndMore: {
     themeable: () =>
-      import('../svgJs/esm/themeable/cryptoAndMore-5.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/cryptoAndMore-6.js').then((m) => m.default as string),
+  },
+  cryptoAndMoreRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/cryptoAndMoreRetail-0.js').then((m) => m.default as string),
   },
   cryptoApps: {
     themeable: () =>
@@ -459,7 +474,7 @@ const svgEsmMap = {
   },
   cryptoEconomyArrows: {
     themeable: () =>
-      import('../svgJs/esm/themeable/cryptoEconomyArrows-2.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/cryptoEconomyArrows-3.js').then((m) => m.default as string),
   },
   cryptoForBeginners: {
     themeable: () =>
@@ -532,6 +547,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/derivatives-0.js').then((m) => m.default as string),
   },
+  derivativesLoop: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/derivativesLoop-0.js').then((m) => m.default as string),
+  },
   developerPlatformNavigation: {
     themeable: () =>
       import('../svgJs/esm/themeable/developerPlatformNavigation-0.js').then(
@@ -556,7 +575,7 @@ const svgEsmMap = {
   },
   documentCertified: {
     themeable: () =>
-      import('../svgJs/esm/themeable/documentCertified-3.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/documentCertified-4.js').then((m) => m.default as string),
   },
   documentSuccess: {
     themeable: () =>
@@ -575,7 +594,7 @@ const svgEsmMap = {
   },
   earnInterestOnCryptocurrency: {
     themeable: () =>
-      import('../svgJs/esm/themeable/earnInterestOnCryptocurrency-6.js').then(
+      import('../svgJs/esm/themeable/earnInterestOnCryptocurrency-7.js').then(
         (m) => m.default as string,
       ),
   },
@@ -614,6 +633,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/ethStakingRewards-4.js').then((m) => m.default as string),
   },
+  fiatDollars: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/fiatDollars-0.js').then((m) => m.default as string),
+  },
   fileYourCryptoTaxesCheckOther: {
     themeable: () =>
       import('../svgJs/esm/themeable/fileYourCryptoTaxesCheckOther-5.js').then(
@@ -635,7 +658,7 @@ const svgEsmMap = {
       import('../svgJs/esm/themeable/frameEmpty-5.js').then((m) => m.default as string),
   },
   freeBtc: {
-    themeable: () => import('../svgJs/esm/themeable/freeBtc-3.js').then((m) => m.default as string),
+    themeable: () => import('../svgJs/esm/themeable/freeBtc-4.js').then((m) => m.default as string),
   },
   futures: {
     themeable: () => import('../svgJs/esm/themeable/futures-6.js').then((m) => m.default as string),
@@ -648,13 +671,16 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/gasFeesNetworkFees-5.js').then((m) => m.default as string),
   },
+  gauge: {
+    themeable: () => import('../svgJs/esm/themeable/gauge-0.js').then((m) => m.default as string),
+  },
   getStartedInMinutes: {
     themeable: () =>
       import('../svgJs/esm/themeable/getStartedInMinutes-5.js').then((m) => m.default as string),
   },
   giftBoxCrypto: {
     themeable: () =>
-      import('../svgJs/esm/themeable/giftBoxCrypto-8.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/giftBoxCrypto-9.js').then((m) => m.default as string),
   },
   gifting: {
     themeable: () => import('../svgJs/esm/themeable/gifting-6.js').then((m) => m.default as string),
@@ -694,6 +720,12 @@ const svgEsmMap = {
   hardwareWallets: {
     themeable: () =>
       import('../svgJs/esm/themeable/hardwareWallets-3.js').then((m) => m.default as string),
+  },
+  helpCenterNavigationRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/helpCenterNavigationRetail-0.js').then(
+        (m) => m.default as string,
+      ),
   },
   highRisk: {
     themeable: () =>
@@ -742,7 +774,7 @@ const svgEsmMap = {
   },
   instoPixDeposits: {
     themeable: () =>
-      import('../svgJs/esm/themeable/instoPixDeposits-1.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/instoPixDeposits-2.js').then((m) => m.default as string),
   },
   instoPrimeStaking: {
     themeable: () =>
@@ -805,6 +837,10 @@ const svgEsmMap = {
         (m) => m.default as string,
       ),
   },
+  listingFeesRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/listingFeesRetail-0.js').then((m) => m.default as string),
+  },
   lowRisk: {
     themeable: () => import('../svgJs/esm/themeable/lowRisk-0.js').then((m) => m.default as string),
   },
@@ -822,6 +858,10 @@ const svgEsmMap = {
   moneyDecentralized: {
     themeable: () =>
       import('../svgJs/esm/themeable/moneyDecentralized-5.js').then((m) => m.default as string),
+  },
+  moneyEarnRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/moneyEarnRetail-0.js').then((m) => m.default as string),
   },
   moneyRewards: {
     themeable: () =>
@@ -947,11 +987,11 @@ const svgEsmMap = {
   },
   pixBankDeposits: {
     themeable: () =>
-      import('../svgJs/esm/themeable/pixBankDeposits-5.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/pixBankDeposits-6.js').then((m) => m.default as string),
   },
   pixDeposits: {
     themeable: () =>
-      import('../svgJs/esm/themeable/pixDeposits-6.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/pixDeposits-7.js').then((m) => m.default as string),
   },
   playBtn: {
     themeable: () => import('../svgJs/esm/themeable/playBtn-0.js').then((m) => m.default as string),
@@ -978,11 +1018,11 @@ const svgEsmMap = {
   },
   primeDeFi: {
     themeable: () =>
-      import('../svgJs/esm/themeable/primeDeFi-6.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/primeDeFi-7.js').then((m) => m.default as string),
   },
   primeEarn: {
     themeable: () =>
-      import('../svgJs/esm/themeable/primeEarn-5.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/primeEarn-6.js').then((m) => m.default as string),
   },
   primeStaking: {
     themeable: () =>
@@ -991,6 +1031,10 @@ const svgEsmMap = {
   quickAndSimple: {
     themeable: () =>
       import('../svgJs/esm/themeable/quickAndSimple-5.js').then((m) => m.default as string),
+  },
+  ratDashboard: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/ratDashboard-0.js').then((m) => m.default as string),
   },
   readyToTrade: {
     themeable: () =>
@@ -1085,7 +1129,7 @@ const svgEsmMap = {
   },
   starToken: {
     themeable: () =>
-      import('../svgJs/esm/themeable/starToken-5.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/starToken-6.js').then((m) => m.default as string),
   },
   startToday: {
     themeable: () =>
@@ -1107,7 +1151,7 @@ const svgEsmMap = {
     themeable: () => import('../svgJs/esm/themeable/success-0.js').then((m) => m.default as string),
   },
   swapEth: {
-    themeable: () => import('../svgJs/esm/themeable/swapEth-4.js').then((m) => m.default as string),
+    themeable: () => import('../svgJs/esm/themeable/swapEth-5.js').then((m) => m.default as string),
   },
   switchAdvancedToSimpleTrading: {
     themeable: () =>
@@ -1117,7 +1161,7 @@ const svgEsmMap = {
   },
   switchReward: {
     themeable: () =>
-      import('../svgJs/esm/themeable/switchReward-5.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/switchReward-6.js').then((m) => m.default as string),
   },
   taxDocuments: {
     themeable: () =>
