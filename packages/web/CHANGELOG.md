@@ -1,3 +1,9 @@
+## 9.32.0 (2026-12-17)
+
+### 🚀 Features
+
+- Add `start` prop to `Banner` to support custom start nodes, making `startIcon` optional.
+
 ## 9.31.0 (2026-12-14)
 
 ### 🚀 Features

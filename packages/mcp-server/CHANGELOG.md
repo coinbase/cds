@@ -1,3 +1,7 @@
+## 9.32.0 (2026-12-17)
+
+This was a version bump only for mcp-server to align it with other projects, there were no code changes.
+
 ## 9.31.0 (2026-12-14)
 
 This was a version bump only for mcp-server to align it with other projects, there were no code changes.
