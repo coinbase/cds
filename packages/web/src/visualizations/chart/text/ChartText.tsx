@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rect } from '@coinbase/cds-common/types/Rect';
 import type { SharedProps } from '@coinbase/cds-common/types/SharedProps';
 import { m as motion } from 'framer-motion';
@@ -174,6 +174,32 @@ const getDominantBaseline = (
   }
 };
 
+/**
+ * Reads the text bounding box. `getBBox` is unavailable in some environments (for example jsdom
+ * and some embedded browsers), so unmeasurable text keeps a null measurement instead of throwing.
+ */
+const getTextBBox = (element: SVGGraphicsElement): Rect | null =>
+  typeof element.getBBox === 'function' ? element.getBBox() : null;
+
+const isSameRect = (a: Rect | null, b: Rect | null) =>
+  a === b ||
+  (a !== null &&
+    b !== null &&
+    a.x === b.x &&
+    a.y === b.y &&
+    a.width === b.width &&
+    a.height === b.height);
+
+/**
+ * Text that measures 0×0 while it has content is not being rendered, for example inside a
+ * `display: none` ancestor such as a hidden React `<Activity>` subtree.
+ */
+const isUnrenderedText = (element: Element, width: number, height: number) =>
+  width === 0 && height === 0 && Boolean(element.textContent);
+
+/** Sub-pixel tolerance for treating a `ResizeObserver` size as unchanged. */
+const RESIZE_TOLERANCE_PX = 0.5;
+
 export const ChartText = memo<ChartTextProps>(
   ({
     children,
@@ -211,6 +237,9 @@ export const ChartText = memo<ChartTextProps>(
 
     const textRef = useRef<SVGTextElement | null>(null);
     const [textBBox, setTextBBox] = useState<Rect | null>(null);
+    // Mirrors the committed measurement so observer callbacks can skip layout reads.
+    const lastBBoxRef = useRef<Rect | null>(null);
+    const measuredPropsRef = useRef<readonly unknown[] | null>(null);
     const isDimensionsReady = repositionAxes === 'none' || textRef.current !== null;
 
     const backgroundRectDimensions = useMemo(() => {
@@ -292,22 +321,45 @@ export const ChartText = memo<ChartTextProps>(
       }
     }, [reportedRect, onDimensionsChange]);
 
+    /** Measures the text and commits the result. Returns false when the text is not rendered. */
+    const measureText = useCallback((element: SVGTextElement) => {
+      const next = getTextBBox(element);
+      // Keep the last real measurement while hidden so a reveal does not flash a collapsed box.
+      if (next && isUnrenderedText(element, next.width, next.height)) return false;
+      lastBBoxRef.current = next;
+      setTextBBox((prev) => (isSameRect(prev, next) ? prev : next));
+      return true;
+    }, []);
+
     useEffect(() => {
-      if (textRef.current) {
+      const element = textRef.current;
+      if (element) {
         const observer = new ResizeObserver((entries) => {
           for (const entry of entries) {
-            setTextBBox((entry.target as SVGTextElement).getBBox());
+            const { width, height } = entry.contentRect;
+            if (isUnrenderedText(entry.target, width, height)) continue;
+            const last = lastBBoxRef.current;
+            // A new observer always reports the current size first (mount, StrictMode, <Activity>
+            // reveal); skip the forced layout read when that size matches the last measurement.
+            if (
+              last &&
+              Math.abs(width - last.width) <= RESIZE_TOLERANCE_PX &&
+              Math.abs(height - last.height) <= RESIZE_TOLERANCE_PX
+            ) {
+              continue;
+            }
+            measureText(entry.target as SVGTextElement);
           }
         });
 
-        observer.observe(textRef.current);
+        observer.observe(element);
 
         // Cleanup function
         return () => {
           observer.disconnect();
         };
       }
-    }, []);
+    }, [measureText]);
 
     const textAnchor = useMemo(() => getTextAnchor(horizontalAlignment), [horizontalAlignment]);
     const dominantBaseline = useMemo(
@@ -317,10 +369,21 @@ export const ChartText = memo<ChartTextProps>(
 
     // forces state update the bounding box when any properties that can affect the bounding box change
     useEffect(() => {
-      if (textRef.current) {
-        setTextBBox(textRef.current.getBBox());
+      const element = textRef.current;
+      if (!element) return;
+      const props = [element, textAnchor, dominantBaseline, dx, dy, x, y] as const;
+      const measuredProps = measuredPropsRef.current;
+      // Effects re-run without prop changes on StrictMode remounts and <Activity> reveals;
+      // reuse the existing measurement instead of forcing another layout read.
+      if (
+        lastBBoxRef.current &&
+        measuredProps?.length === props.length &&
+        props.every((value, index) => Object.is(value, measuredProps[index]))
+      ) {
+        return;
       }
-    }, [textAnchor, dominantBaseline, dx, dy, x, y]);
+      measuredPropsRef.current = measureText(element) ? props : null;
+    }, [measureText, textAnchor, dominantBaseline, dx, dy, x, y]);
 
     const containerStyle = useMemo(
       () => ({

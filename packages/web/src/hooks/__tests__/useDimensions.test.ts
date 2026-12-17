@@ -177,6 +177,19 @@ describe('useDimensions', () => {
     expect(disconnect).toHaveBeenCalledTimes(1);
   });
 
+  it('should not revive the disconnected observer when the ref re-attaches after cleanup', () => {
+    const { result, unmount } = renderHelper();
+    const { observe: observeRef } = result.current;
+    unmount();
+    observe.mockClear();
+
+    // StrictMode and <Activity> reveals re-attach the ref callback before the effect re-runs.
+    observeRef(target.current);
+
+    expect(disconnect).toHaveBeenCalledTimes(1);
+    expect(observe).not.toHaveBeenCalled();
+  });
+
   it('should trigger onResize without breakpoints', () => {
     const onResize = jest.fn((event: ResizeEvent<HTMLDivElement>) => {
       event.unobserve();
