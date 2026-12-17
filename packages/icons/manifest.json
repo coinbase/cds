@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-01T20:26:26.351Z",
-  "lastUnicode": 986472,
+  "lastUpdated": "2026-12-17T14:04:28.277Z",
+  "lastUnicode": 986478,
   "iconSets": [
     {
       "nodeId": "4:39245",
       "name": "hiddenEye",
       "description": "navigation, speciality, closed, eye, unwatch, not visible, 👀, 👁",
-      "assetsHash": "PExP/Le6tU5dRcUb0ev+rzNyxiRqEWHSRM+j6AODO+s=",
+      "assetsHash": "4D4KErUEKNajwLNppOoOGXfxosdFksOI0ySq9tgqEWQ=",
       "nameHash": "0KElLDFgExFbQo/06fxD1lOLCjM0giGBPRV3gFM+OlE=",
       "createdAt": "2022-08-24T18:51:39.151Z",
       "lastUpdated": "2026-05-21T23:43:53.182Z",
@@ -1554,13 +1554,13 @@
       ]
     },
     {
-      "nodeId": "4:38175",
+      "nodeId": "2:4276",
       "name": "cash",
-      "description": "navigation, speciality, wallet, pay, retrieve, cash, 💰, 💵, 💸",
-      "assetsHash": "wLOVYbuI3k1XARWKMriWGT6bzbaeG0JA7qzmN7LphP0=",
+      "description": "cash, money, currency, international, 💰, 💵, 💸, 🪙",
+      "assetsHash": "5D9Sz9JwlBMipHHcE9bhqSxBhNXt7DQQVVtcOCvLzTI=",
       "nameHash": "OgMTICeglJHTzOLeqLzZhK/QgJae4a3h8jUr1IJ/SzI=",
       "createdAt": "2022-08-24T18:51:39.638Z",
-      "lastUpdated": "2026-05-21T23:40:39.645Z",
+      "lastUpdated": "2026-05-21T23:43:38.808Z",
       "svgs": [
         {
           "name": "cash-24-inactive",
@@ -1883,13 +1883,13 @@
       ]
     },
     {
-      "nodeId": "4:39362",
+      "nodeId": "87:915",
       "name": "home",
-      "description": "navigation, speciality, home, hub, central, building, homepage,  🏡, 🏠",
-      "assetsHash": "oTqJNGhoeiErDn2N0lK7Yl9mCmKBKSNJPmqQxsfV8tk=",
+      "description": "home, hub, central, building, homepage,  🏡, 🏠",
+      "assetsHash": "SnIHzHAE7eDPd4oGuAuA57e8RS3rfy0Qnbse0tp/is4=",
       "nameHash": "L9H0YxRR8NgdGMroyMXbVhwOGuudkBC6A7JgAE/7Hpw=",
       "createdAt": "2022-08-24T18:51:39.691Z",
-      "lastUpdated": "2026-05-21T23:42:57.273Z",
+      "lastUpdated": "2026-05-21T23:40:26.694Z",
       "svgs": [
         {
           "name": "home-24-inactive",
@@ -2306,13 +2306,13 @@
       ]
     },
     {
-      "nodeId": "108:3",
+      "nodeId": "2:7835",
       "name": "bell",
-      "description": "navigation, speciality, notification, update, news, new, bell, 🔔, 🛎",
-      "assetsHash": "kiU6F6rtwMwCduNvv/ZHQOT7nyCe/+NukRJ3iGRczk4=",
+      "description": "notification, update, news, new, bell, 🔔, 🛎",
+      "assetsHash": "LnAyEuQplvSO+np/fBLkQpHlXBSNPB4bk5ngCp3wfhw=",
       "nameHash": "7doo+nTVPfvMiU2z8uyV+HRYl51pMst5+U5kLE4aTTE=",
       "createdAt": "2022-08-24T18:51:39.828Z",
-      "lastUpdated": "2026-05-21T23:43:24.558Z",
+      "lastUpdated": "2026-05-21T23:42:01.915Z",
       "svgs": [
         {
           "name": "bell-24-inactive",
@@ -2400,13 +2400,13 @@
       ]
     },
     {
-      "nodeId": "4:40997",
+      "nodeId": "2:13412",
       "name": "chartBar",
-      "description": "navigation, speciality, chart bar, data, visualization, numbers, graph, 📊, 📉, 📈",
-      "assetsHash": "cmidfg46oHBuuoRROhBl/3BXgV4r7e/jEjTvgOsg/Og=",
+      "description": "chart bar, data, visualization, numbers, graph, 📊, 📉, 📈",
+      "assetsHash": "RghQ7LvbtqtG4RIc2b2LiqX5dnmLo6kvcKunzGo7Vv4=",
       "nameHash": "rK9ZpleT+5XPAWpCCu5x7cknWIbU+C9orz+PwqbRq84=",
       "createdAt": "2022-08-24T18:51:39.953Z",
-      "lastUpdated": "2026-05-21T23:41:21.841Z",
+      "lastUpdated": "2026-05-21T23:41:35.134Z",
       "svgs": [
         {
           "name": "chartBar-24-inactive",
@@ -2776,13 +2776,13 @@
       ]
     },
     {
-      "nodeId": "4:39310",
+      "nodeId": "2:3367",
       "name": "copy",
-      "description": "navigation, specialty, copy, mimic, duplicate, identical, another",
-      "assetsHash": "OfamtNnWeoYVNS++xvw76BsDsn2vqkTJwholJukLnlw=",
+      "description": "copy, mimic, duplicate, identical, another",
+      "assetsHash": "xYo7u0ws6KJqLTLOWYJh3+Vx9HnWYFgRmU4cvLn4lHI=",
       "nameHash": "/jQ5uEiiKI+4TsyJrI7ysihrcYtfbKGQc4fSt7tqB3A=",
       "createdAt": "2022-11-17T14:12:47.245Z",
-      "lastUpdated": "2026-05-21T23:43:24.474Z",
+      "lastUpdated": "2026-05-21T23:42:42.726Z",
       "svgs": [
         {
           "name": "copy-24-inactive",
@@ -2826,7 +2826,7 @@
       "nodeId": "4:39297",
       "name": "magnifyingGlass",
       "description": "",
-      "assetsHash": "23xxdiNcBQPFo+d1H9adCz3T0CdiEDHVjCgOn9jHmyk=",
+      "assetsHash": "hepDlAejWqFeh1mr9EAcAlPPnb53Xh03/QugXW+baPg=",
       "nameHash": "JBBnyWSHBeCRXFDlSYG8ccMj/PuxPCUbRiz9qOwOWGw=",
       "createdAt": "2022-11-17T14:12:47.352Z",
       "lastUpdated": "2026-05-21T23:40:26.791Z",
@@ -11051,7 +11051,7 @@
       "nodeId": "2:4269",
       "name": "card",
       "description": "card, pay, credit, debit, money, 💳, 🏦, 🏧",
-      "assetsHash": "z3JLVHaWkIBFH/Rw/MwMMC/JaIpETYlaav2ICi3zb9A=",
+      "assetsHash": "qwnMVOg0UskI4HexfeDxfvnLzqNoF70z+06kSJukZXk=",
       "nameHash": "QDt/lqNSpJH8teKclEJnByhWK/vlZEE39dKOo98GeGY=",
       "createdAt": "2023-02-01T23:25:58.687Z",
       "lastUpdated": "2026-05-21T23:42:29.161Z",
@@ -15375,7 +15375,7 @@
       "nodeId": "4:39336",
       "name": "helpCenterQuestionMark",
       "description": "help, center, product, question, mark, FAQ, find, customer, service, CEX",
-      "assetsHash": "/dxN4JtAPYZN+XyhAlHo9lAo+qZt0SLL1M2Zw55J3CY=",
+      "assetsHash": "yoGeAw7KcWXx3Czbb3lDjeOB4Tyz+WAPRxtY2ru2gBs=",
       "nameHash": "UV7myAlDTSgtEZqlURVDDp5lf8z/E3ytBk0RSRhzU/o=",
       "createdAt": "2023-12-01T22:33:05.247Z",
       "lastUpdated": "2026-05-21T23:42:57.445Z",
@@ -16741,7 +16741,7 @@
       "assetsHash": "KxCDb8bz2FJdYAG3v0YmT21CQVwElZ1c+jsgTtfxvew=",
       "nameHash": "WcWw3sJNVR7Vh7fY14+uOYNMzK+HxfB81Am4U7EIk0w=",
       "createdAt": "2024-07-12T21:29:07.715Z",
-      "lastUpdated": "2025-03-27T17:57:18.915Z",
+      "lastUpdated": "2026-12-16T16:34:22.623Z",
       "svgs": [
         {
           "name": "priceAlertsCheck-24-inactive",
@@ -16966,6 +16966,53 @@
           "active": true,
           "size": 12,
           "unicode": 984955
+        }
+      ]
+    },
+    {
+      "nodeId": "4:40997",
+      "name": "chartBarHigh",
+      "description": "navigation, speciality, chart bar, data, visualization, numbers, graph, 📊, 📉, 📈",
+      "assetsHash": "cmidfg46oHBuuoRROhBl/3BXgV4r7e/jEjTvgOsg/Og=",
+      "nameHash": "w2y/Ne/cYDcaWyvHATeJjjokn/T0+taCchfUAOIr+N4=",
+      "createdAt": "2024-09-04T20:01:59.927Z",
+      "lastUpdated": "2026-12-16T16:34:22.629Z",
+      "svgs": [
+        {
+          "name": "chartBarHigh-24-inactive",
+          "active": false,
+          "size": 24,
+          "unicode": 986478
+        },
+        {
+          "name": "chartBarHigh-24-active",
+          "active": true,
+          "size": 24,
+          "unicode": 986477
+        },
+        {
+          "name": "chartBarHigh-16-inactive",
+          "active": false,
+          "size": 16,
+          "unicode": 986476
+        },
+        {
+          "name": "chartBarHigh-16-active",
+          "active": true,
+          "size": 16,
+          "unicode": 986475
+        },
+        {
+          "name": "chartBarHigh-12-inactive",
+          "active": false,
+          "size": 12,
+          "unicode": 986474
+        },
+        {
+          "name": "chartBarHigh-12-active",
+          "active": true,
+          "size": 12,
+          "unicode": 986473
         }
       ]
     },
@@ -17772,7 +17819,7 @@
       "nodeId": "3691:177",
       "name": "gaugeLowHigh",
       "description": "gauge, measure, size, scope, calculate,\nmachine",
-      "assetsHash": "o2chjh049eVP4eaH/wrUL3YgEEKuAqq0CBbWnmY8254=",
+      "assetsHash": "YuFVTNEQLExhPgKFyUb21dncnJbO19ku3ydvg0q+wK0=",
       "nameHash": "+5h1HF8CJEhHbA84NNX3fa9OHhFwjT+ojOjZEV7Iw9s=",
       "createdAt": "2025-05-02T16:31:42.688Z",
       "lastUpdated": "2026-05-21T23:41:06.679Z",
@@ -25950,7 +25997,7 @@
       "nodeId": "7800:111",
       "name": "lineChartPoints",
       "description": "line, chart, linechart, points, dots, circles, strategy",
-      "assetsHash": "I8b54hhBuWMbahXHCU+hgbJsn7P0U71n+c22ZVqpqso=",
+      "assetsHash": "LeQ8jffqRZJC7pBrU859eMo4h2BVzo53BZAFGZUZNzU=",
       "nameHash": "Cp7hNGJEKfBkBh6DOc1hojwPqnOk9EddibP8DrnjFTw=",
       "createdAt": "2026-07-15T17:12:36.365Z",
       "lastUpdated": "2026-07-15T19:10:58.771Z",

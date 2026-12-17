@@ -366,6 +366,7 @@ export const names: IconName[] = [
   'bellCheck',
   'bellPlus',
   'shieldOutline',
+  'chartBarHigh',
   'barChartWindow',
   'gitHubLogo',
   'googleLogo',
