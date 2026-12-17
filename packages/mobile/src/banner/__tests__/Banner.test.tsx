@@ -37,6 +37,57 @@ describe('Banner', () => {
     expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
   });
 
+  it('renders custom start node and prioritizes it over startIcon', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner
+          start={<Text testID="custom-start">Custom</Text>}
+          startIcon="info"
+          startIconAccessibilityLabel="Information"
+          testID={TEST_ID}
+          title="Banner title"
+          variant="informational"
+        >
+          <Text font="body">Banner content</Text>
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.getByTestId('custom-start')).toBeTruthy();
+    expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
+    expect(screen.queryByLabelText('Information')).toBeNull();
+  });
+
+  it('hides custom start node when hideStartIcon is true', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner
+          hideStartIcon
+          start={<Text testID="custom-start">Custom</Text>}
+          testID={TEST_ID}
+          title="Banner title"
+          variant="informational"
+        >
+          <Text font="body">Banner content</Text>
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.queryByTestId('custom-start')).toBeNull();
+  });
+
+  it('does not render the start slot when neither start nor startIcon is provided', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner testID={TEST_ID} title="Banner title" variant="informational">
+          <Text font="body">Banner content</Text>
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
+  });
+
   it('renders a Banner', () => {
     render(<MockBanner />);
 

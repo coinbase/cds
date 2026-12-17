@@ -48,7 +48,7 @@ export const bannerClassNames = {
   root: 'cds-Banner',
   /** Main content container (`HStack`) for banner body. */
   content: 'cds-Banner-content',
-  /** Start icon wrapper. */
+  /** Start slot wrapper (renders `start` or `startIcon`). */
   start: 'cds-Banner-start',
   /** Right-side body wrapper containing middle content and actions. */
   body: 'cds-Banner-body',
@@ -65,12 +65,14 @@ export const bannerClassNames = {
 export type BannerBaseProps = SharedProps & {
   /** Sets the variant of the banner - which is responsible for foreground and background color assignment */
   variant: BannerVariant;
+  /** Custom node to render at the start of the banner. Takes precedence over `startIcon`. */
+  start?: React.ReactNode;
   /** Name of icon to be shown in the banner */
-  startIcon: IconName;
+  startIcon?: IconName;
   /** Whether the start icon is active */
   startIconActive?: boolean;
   /**
-   * Hides the start icon.
+   * Hides the start slot (`start` and `startIcon`).
    * @default false
    */
   hideStartIcon?: boolean;
@@ -130,6 +132,7 @@ export const Banner = memo(
     const mergedProps = useComponentConfig('Banner', _props);
     const {
       variant,
+      start,
       startIcon,
       startIconActive,
       hideStartIcon = false,
@@ -253,21 +256,25 @@ export const Banner = memo(
         {...props}
       >
         {/** Start */}
-        {!hideStartIcon && (
+        {!hideStartIcon && Boolean(start || startIcon) && (
           <Box
             className={cx(bannerClassNames.start, classNames?.start)}
             paddingX={0.5}
             paddingY={0.25}
             style={styles?.start}
           >
-            <Icon
-              accessibilityLabel={startIconAccessibilityLabel}
-              active={startIconActive}
-              color={startIconColor ?? iconColor}
-              name={startIcon}
-              size="s"
-              testID={`${testID}-icon`}
-            />
+            {start ? (
+              start
+            ) : startIcon ? (
+              <Icon
+                accessibilityLabel={startIconAccessibilityLabel}
+                active={startIconActive}
+                color={startIconColor ?? iconColor}
+                name={startIcon}
+                size="s"
+                testID={`${testID}-icon`}
+              />
+            ) : null}
           </Box>
         )}
         <VStack

@@ -21,12 +21,14 @@ import { Text } from '../typography/Text';
 export type BannerBaseProps = SharedProps & {
   /** Sets the variant of the banner - which is responsible for foreground and background color assignment */
   variant: BannerVariant;
+  /** Custom node to render at the start of the banner. Takes precedence over `startIcon`. */
+  start?: React.ReactNode;
   /** Name of icon to be shown in the banner */
-  startIcon: IconName;
+  startIcon?: IconName;
   /** Whether the start icon is active */
   startIconActive?: boolean;
   /**
-   * Hides the start icon.
+   * Hides the start slot (`start` and `startIcon`).
    * @default false
    */
   hideStartIcon?: boolean;
@@ -92,7 +94,7 @@ export type BannerProps = BannerBaseProps &
       root?: StyleProp<ViewStyle>;
       /** Main content container (`HStack`) for banner body. */
       content?: StyleProp<ViewStyle>;
-      /** Start icon wrapper. */
+      /** Start slot wrapper (renders `start` or `startIcon`). */
       start?: StyleProp<ViewStyle>;
       /** Right-side body wrapper containing middle content and actions. */
       body?: StyleProp<ViewStyle>;
@@ -131,6 +133,7 @@ export const Banner = memo(function Banner({
   const mergedProps = useComponentConfig('Banner', _props);
   const {
     variant,
+    start,
     startIcon,
     startIconActive,
     hideStartIcon = false,
@@ -245,22 +248,26 @@ export const Banner = memo(function Banner({
       {...props}
     >
       {/** Start */}
-      {!hideStartIcon && (
+      {!hideStartIcon && Boolean(start || startIcon) && (
         <Box
-          accessibilityLabel={startIconAccessibilityLabel}
-          accessibilityRole="image"
-          accessible={!!startIconAccessibilityLabel}
+          accessibilityLabel={start ? undefined : startIconAccessibilityLabel}
+          accessibilityRole={start ? undefined : 'image'}
+          accessible={start ? undefined : !!startIconAccessibilityLabel}
+          paddingX={0.5}
+          paddingY={0.25}
           style={styles?.start}
         >
-          <Icon
-            active={startIconActive}
-            color={startIconColor ?? iconColor}
-            name={startIcon}
-            paddingX={0.5}
-            paddingY={0.25}
-            size="s"
-            testID={`${testID}-icon`}
-          />
+          {start ? (
+            start
+          ) : startIcon ? (
+            <Icon
+              active={startIconActive}
+              color={startIconColor ?? iconColor}
+              name={startIcon}
+              size="s"
+              testID={`${testID}-icon`}
+            />
+          ) : null}
         </Box>
       )}
       <VStack
