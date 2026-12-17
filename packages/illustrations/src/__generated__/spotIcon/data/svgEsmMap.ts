@@ -13,6 +13,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/accountsNavigation-0.js').then((m) => m.default as string),
   },
+  accountUnderReview: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/accountUnderReview-0.js').then((m) => m.default as string),
+  },
   advancedTradeProduct: {
     themeable: () =>
       import('../svgJs/esm/themeable/advancedTradeProduct-3.js').then((m) => m.default as string),
@@ -151,6 +155,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/borrowProduct-3.js').then((m) => m.default as string),
   },
+  borrowWalletRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/borrowWalletRetail-0.js').then((m) => m.default as string),
+  },
   businessProduct: {
     themeable: () =>
       import('../svgJs/esm/themeable/businessProduct-0.js').then((m) => m.default as string),
@@ -206,6 +214,10 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/creditCard-1.js').then((m) => m.default as string),
   },
+  cryptoAndMoreRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/cryptoAndMoreRetail-0.js').then((m) => m.default as string),
+  },
   cryptoPortfolio: {
     themeable: () =>
       import('../svgJs/esm/themeable/cryptoPortfolio-0.js').then((m) => m.default as string),
@@ -232,7 +244,11 @@ const svgEsmMap = {
   },
   derivatives: {
     themeable: () =>
-      import('../svgJs/esm/themeable/derivatives-0.js').then((m) => m.default as string),
+      import('../svgJs/esm/themeable/derivatives-1.js').then((m) => m.default as string),
+  },
+  derivativesLoop: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/derivativesLoop-0.js').then((m) => m.default as string),
   },
   derivativesProduct: {
     themeable: () =>
@@ -257,6 +273,10 @@ const svgEsmMap = {
   error: {
     themeable: () => import('../svgJs/esm/themeable/error-2.js').then((m) => m.default as string),
   },
+  errorRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/errorRetail-0.js').then((m) => m.default as string),
+  },
   exchangeProduct: {
     themeable: () =>
       import('../svgJs/esm/themeable/exchangeProduct-3.js').then((m) => m.default as string),
@@ -264,8 +284,15 @@ const svgEsmMap = {
   fast: {
     themeable: () => import('../svgJs/esm/themeable/fast-2.js').then((m) => m.default as string),
   },
+  fiatDollars: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/fiatDollars-0.js').then((m) => m.default as string),
+  },
   futures: {
-    themeable: () => import('../svgJs/esm/themeable/futures-0.js').then((m) => m.default as string),
+    themeable: () => import('../svgJs/esm/themeable/futures-1.js').then((m) => m.default as string),
+  },
+  gauge: {
+    themeable: () => import('../svgJs/esm/themeable/gauge-0.js').then((m) => m.default as string),
   },
   globalPayments: {
     themeable: () =>
@@ -274,6 +301,12 @@ const svgEsmMap = {
   guideFiveThings: {
     themeable: () =>
       import('../svgJs/esm/themeable/guideFiveThings-0.js').then((m) => m.default as string),
+  },
+  helpCenterNavigationRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/helpCenterNavigationRetail-0.js').then(
+        (m) => m.default as string,
+      ),
   },
   helpCenterProduct: {
     themeable: () =>
@@ -463,8 +496,16 @@ const svgEsmMap = {
     themeable: () =>
       import('../svgJs/esm/themeable/learningRewardsProduct-3.js').then((m) => m.default as string),
   },
+  listingFeesRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/listingFeesRetail-0.js').then((m) => m.default as string),
+  },
   lowRisk: {
     themeable: () => import('../svgJs/esm/themeable/lowRisk-0.js').then((m) => m.default as string),
+  },
+  moneyEarnRetail: {
+    themeable: () =>
+      import('../svgJs/esm/themeable/moneyEarnRetail-0.js').then((m) => m.default as string),
   },
   multiCoin: {
     themeable: () =>
@@ -613,7 +654,7 @@ const svgEsmMap = {
   },
   walletAsAServiceProduct: {
     themeable: () =>
-      import('../svgJs/esm/themeable/walletAsAServiceProduct-3.js').then(
+      import('../svgJs/esm/themeable/walletAsAServiceProduct-4.js').then(
         (m) => m.default as string,
       ),
   },
