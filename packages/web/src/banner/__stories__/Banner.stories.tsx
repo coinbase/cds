@@ -2,6 +2,7 @@ import React from 'react';
 import { loremIpsum } from '@coinbase/cds-common/internal/data/loremIpsum';
 
 import { Button } from '../../buttons';
+import { Icon } from '../../icons/Icon';
 import { Box } from '../../layout/Box';
 import { VStack } from '../../layout/VStack';
 import { Link } from '../../typography/Link';
@@ -445,6 +446,20 @@ export const HiddenStartIcon = () => {
         hideStartIcon
         startIcon="info"
         title="Banner without a start icon"
+        variant="informational"
+      >
+        {shortMessage}
+      </Banner>
+    </VStack>
+  );
+};
+
+export const CustomStart = () => {
+  return (
+    <VStack gap={2}>
+      <Banner
+        start={<Icon active color="fgPositive" name="checkmark" size="s" />}
+        title="Banner with custom start node"
         variant="informational"
       >
         {shortMessage}

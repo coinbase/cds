@@ -3,6 +3,7 @@ import { loremIpsum } from '@coinbase/cds-common/internal/data/loremIpsum';
 import { NoopFn as noopFn } from '@coinbase/cds-common/utils/mockUtils';
 
 import { Example, ExampleScreen } from '../../examples/ExampleScreen';
+import { Icon } from '../../icons/Icon';
 import { VStack } from '../../layout';
 import { Text } from '../../typography/Text';
 import { Banner } from '../Banner';
@@ -215,6 +216,16 @@ const BannerScreen = () => {
             Services will be unavailable during the maintenance window
           </Banner>
         </VStack>
+      </Example>
+
+      <Example title="Custom Start">
+        <Banner
+          start={<Icon active color="fgPositive" name="checkmark" size="s" />}
+          title="Banner with custom start node"
+          variant="informational"
+        >
+          {shortMessage}
+        </Banner>
       </Example>
     </ExampleScreen>
   );

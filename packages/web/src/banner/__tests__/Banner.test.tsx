@@ -69,6 +69,58 @@ describe('Banner', () => {
     expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
   });
 
+  it('renders custom start node and prioritizes it over startIcon', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner
+          start={<span data-testid="custom-start">Custom</span>}
+          startIcon="info"
+          testID={TEST_ID}
+          title="Banner title"
+          variant="informational"
+        >
+          Banner Content
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.getByTestId('custom-start')).toBeTruthy();
+    expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
+  });
+
+  it('hides custom start node when hideStartIcon is true', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner
+          hideStartIcon
+          start={<span data-testid="custom-start">Custom</span>}
+          testID={TEST_ID}
+          title="Banner title"
+          variant="informational"
+        >
+          Banner Content
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.queryByTestId('custom-start')).toBeNull();
+  });
+
+  it('does not render the start slot when neither start nor startIcon is provided', () => {
+    render(
+      <DefaultThemeProvider>
+        <Banner testID={TEST_ID} title="Banner title" variant="informational">
+          Banner Content
+        </Banner>
+      </DefaultThemeProvider>,
+    );
+
+    expect(screen.queryByTestId(`${TEST_ID}-icon`)).toBeNull();
+    expect(screen.getByTestId(TEST_ID).firstElementChild).toBe(
+      screen.getByTestId(`${TEST_ID}-inner-end-box`),
+    );
+  });
+
   it('can set className', () => {
     const customCss = css`
       padding: 5px;
