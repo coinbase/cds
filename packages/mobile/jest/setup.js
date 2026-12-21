@@ -28,6 +28,9 @@ jest.mock('react-native/src/private/animated/NativeAnimatedHelper');
 jest.mock('react-native', () => {
   const RN = jest.requireActual('react-native');
 
+  // Match React Native 0.85+, which no longer exposes this alias.
+  Reflect.deleteProperty(RN.StyleSheet, 'absoluteFillObject');
+
   RN.PixelRatio.get = jest.fn(() => 1);
   RN.PixelRatio.roundToNearestPixel = jest.fn((layoutSize) => {
     const ratio = 1;
