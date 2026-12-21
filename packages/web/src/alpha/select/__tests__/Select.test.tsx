@@ -3,6 +3,7 @@ import { renderA11y } from '@coinbase/cds-web-utils/jest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { getStyles } from '../../../styles/styleProps';
 import { ComponentConfigProvider } from '../../../system';
 import { DefaultThemeProvider } from '../../../utils/test';
 import { Select, type SelectDropdownComponent, type SelectProps } from '../Select';
@@ -855,6 +856,34 @@ describe('Select', () => {
   });
 
   describe('ComponentConfig', () => {
+    it('applies panel tokens to the elevated surface, not the listbox wrapper', () => {
+      const config = {
+        Select: { panelBackground: 'bgElevation2', panelBorderRadius: 500 },
+      } as const;
+      const renderSelect = (panelProps?: Pick<SelectProps, 'panelBorderRadius'>) => (
+        <DefaultThemeProvider>
+          <ComponentConfigProvider value={config}>
+            <Select {...defaultProps} defaultOpen {...panelProps} />
+          </ComponentConfigProvider>
+        </DefaultThemeProvider>
+      );
+
+      const { rerender } = render(renderSelect());
+      const listbox = screen.getByRole('listbox');
+      const elevationClass = getStyles({ elevation: 2 }).className.trim();
+      const panel = listbox.querySelector(`.${elevationClass}`);
+      const backgroundClass = getStyles({ background: 'bgElevation2' }).className;
+      const defaultRadiusClass = getStyles({ borderRadius: 500 }).className;
+      expect(panel).toHaveClass(backgroundClass, defaultRadiusClass);
+
+      rerender(renderSelect({ panelBorderRadius: 600 }));
+      const radiusClass = getStyles({ borderRadius: 600 }).className;
+      expect(panel).toHaveClass(backgroundClass, radiusClass);
+      expect(panel).not.toHaveClass(defaultRadiusClass);
+      expect(listbox).not.toHaveClass(backgroundClass);
+      expect(listbox).not.toHaveClass(radiusClass);
+    });
+
     it('applies read-only background from component config resolver', () => {
       render(
         <DefaultThemeProvider>

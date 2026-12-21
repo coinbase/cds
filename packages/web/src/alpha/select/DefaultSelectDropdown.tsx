@@ -64,6 +64,8 @@ const DefaultSelectDropdownComponent = memo(
         accessibilityLabel = 'Select dropdown',
         accessibilityRoles = defaultAccessibilityRoles,
         maxHeight = DEFAULT_SELECT_DROPDOWN_MAX_HEIGHT,
+        panelBackground,
+        panelBorderRadius = 400,
         ...props
       }: SelectDropdownProps<Type, SelectOptionValue>,
       ref: React.Ref<HTMLDivElement>,
@@ -306,7 +308,8 @@ const DefaultSelectDropdownComponent = memo(
                   {header}
                   <Box
                     bordered
-                    borderRadius={400}
+                    background={panelBackground}
+                    borderRadius={panelBorderRadius}
                     elevation={2}
                     flexDirection="column"
                     maxHeight={maxHeight}
