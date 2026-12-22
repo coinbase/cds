@@ -1,3 +1,13 @@
+## 9.33.0 (2026-12-22)
+
+### 🚀 Features
+
+- Feat: add configurable panel background and border radius to web PopoverPanel and Select.
+
+### 🩹 Fixes
+
+- Fix: Preserve SelectChip focus and control identity when selection changes, and use CDS motion easing for web Tray enter and exit transitions.
+
 ## 9.32.0 (2026-12-17)
 
 This was a version bump only for mcp-server to align it with other projects, there were no code changes.
