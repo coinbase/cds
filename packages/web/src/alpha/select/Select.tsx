@@ -114,6 +114,8 @@ const SelectBase = memo(
         labelColor,
         labelFont,
         borderRadius,
+        panelBackground,
+        panelBorderRadius,
         SelectOptionComponent = DefaultSelectOption,
         SelectAllOptionComponent = DefaultSelectAllOption,
         SelectDropdownComponent = DefaultSelectDropdown,
@@ -347,6 +349,8 @@ const SelectBase = memo(
               onChange={onChange}
               open={hasMounted && open && !readOnly}
               options={options}
+              panelBackground={panelBackground}
+              panelBorderRadius={panelBorderRadius}
               selectAllLabel={selectAllLabel}
               setOpen={setOpen}
               styles={dropdownStyles}

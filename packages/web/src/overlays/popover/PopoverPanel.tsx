@@ -62,6 +62,12 @@ export type PopoverPanelBaseProps = SharedProps &
     maxPanelWidth?: PopoverPanelContentBaseProps['maxWidth'];
     /** Height of the panel. */
     panelHeight?: PopoverPanelContentBaseProps['height'];
+    /** Background color token for the panel surface. */
+    panelBackground?: PopoverPanelContentBaseProps['background'];
+    /** Border radius token for the panel surface.
+     * @default 400
+     */
+    panelBorderRadius?: PopoverPanelContentBaseProps['borderRadius'];
     /** Can optionally pass a maxHeight.
      * @default 300
      */
@@ -154,6 +160,8 @@ const MobilePopoverPanel = memo(
         disablePortal,
         visible,
         panelWidth,
+        panelBackground,
+        panelBorderRadius,
         showOverlay,
         minPanelWidth,
         maxPanelWidth,
@@ -211,6 +219,8 @@ const MobilePopoverPanel = memo(
               restoreFocusOnUnmount={restoreFocusOnUnmount}
             >
               <PopoverPanelContent
+                background={panelBackground}
+                borderRadius={panelBorderRadius}
                 className={classNames?.content}
                 maxHeight={maxPanelHeight}
                 maxWidth={maxPanelWidth}
@@ -240,6 +250,8 @@ const FloatingPopoverPanel = memo(
         onClose = NOOP,
         onOpen = NOOP,
         panelWidth: width,
+        panelBackground,
+        panelBorderRadius,
         minPanelWidth: minWidth,
         maxPanelWidth: maxWidth,
         maxPanelHeight: maxHeight = POPOVER_PANEL_MAX_HEIGHT,
@@ -269,6 +281,8 @@ const FloatingPopoverPanel = memo(
       const memoizedContent = useMemo(
         () => (
           <PopoverPanelContent
+            background={panelBackground}
+            borderRadius={panelBorderRadius}
             className={classNames?.content}
             height={height}
             maxHeight={maxHeight}
@@ -288,6 +302,8 @@ const FloatingPopoverPanel = memo(
           maxWidth,
           minWidth,
           combinedContentPosition.placement,
+          panelBackground,
+          panelBorderRadius,
           styles?.content,
           width,
           triggerBounds.width,

@@ -6,6 +6,7 @@ import type { SharedProps } from '@coinbase/cds-common/types/SharedProps';
 import { useTheme } from '../hooks/useTheme';
 import type { BoxProps } from '../layout/Box';
 import { Box } from '../layout/Box';
+import { pinStyles } from '../styles/pinStyles';
 
 export const PROGRESS_INDICATOR_WIDTH = 24;
 
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  dashOverlay: StyleSheet.absoluteFillObject,
+  dashOverlay: pinStyles.all,
 });
 
 ProgressIndicator.displayName = 'ProgressIndicator';

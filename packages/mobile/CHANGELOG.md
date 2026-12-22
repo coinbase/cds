@@ -1,3 +1,14 @@
+## 9.33.0 (2026-12-22)
+
+### 🚀 Features
+
+- Feat: add configurable panel background and border radius to web PopoverPanel and Select.
+
+### 🩹 Fixes
+
+- Fix: Preserve SelectChip focus and control identity when selection changes, and use CDS motion easing for web Tray enter and exit transitions.
+- Fix: Restore `pin="all"` and absolute-fill positioning on React Native 0.85 and later.
+
 ## 9.32.0 (2026-12-17)
 
 ### 🚀 Features

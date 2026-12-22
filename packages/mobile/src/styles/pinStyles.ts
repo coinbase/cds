@@ -27,5 +27,11 @@ export const pinStyles = StyleSheet.create({
     bottom: 0,
     left: 0,
   },
-  all: StyleSheet.absoluteFillObject,
+  all: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
 } satisfies Record<PinningDirection, ViewStyle>);

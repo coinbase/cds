@@ -13,6 +13,7 @@ import {
   DISMISSAL_VELOCITY_THRESHOLD,
 } from '@coinbase/cds-common/animation/drawer';
 import type { ThemeVars } from '@coinbase/cds-common/core/theme';
+import { curves, durations } from '@coinbase/cds-common/motion/tokens';
 import {
   OverlayContentContext,
   type OverlayContentContextValue,
@@ -236,14 +237,8 @@ export type TrayRefProps = {
   close: () => void;
 };
 
-const animationConfig = {
-  slideIn: {
-    transition: { duration: 0.3 },
-  },
-  slideOut: {
-    transition: { duration: 0.3 },
-  },
-};
+const enterTransition = { duration: durations.moderate3 / 1000, ease: curves.enterFunctional };
+const exitTransition = { duration: durations.moderate3 / 1000, ease: curves.exitFunctional };
 
 const overlayContentContextValue: OverlayContentContextValue = {
   isDrawer: true,
@@ -320,7 +315,7 @@ export const Tray = memo(
           ? { x: pin === 'right' ? '100%' : '-100%' }
           : { y: pin === 'bottom' ? '100%' : '-100%' };
       }
-      animate(scope.current, finalAnimationValue, animationConfig.slideOut.transition).then(() => {
+      animate(scope.current, finalAnimationValue, exitTransition).then(() => {
         setIsOpen(false);
         onClose?.();
         onCloseComplete?.();
@@ -500,7 +495,7 @@ export const Tray = memo(
                       ...styles?.container,
                     }}
                     tabIndex={0}
-                    transition={animationConfig.slideIn.transition}
+                    transition={enterTransition}
                     width={isSideTray ? 'min(400px, 100vw)' : undefined}
                   >
                     <VStack

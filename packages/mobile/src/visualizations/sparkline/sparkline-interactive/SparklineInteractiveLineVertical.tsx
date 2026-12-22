@@ -5,6 +5,7 @@ import { Line, Svg } from 'react-native-svg';
 import { maskOpacity } from '@coinbase/cds-common/tokens/sparkline';
 
 import { useTheme } from '../../../hooks/useTheme';
+import { pinStyles } from '../../../styles/pinStyles';
 
 import { useSparklineInteractiveContext } from './SparklineInteractiveProvider';
 import { useSparklineInteractiveConstants } from './useSparklineInteractiveConstants';
@@ -17,7 +18,7 @@ type SparklineInteractiveLineVerticalMobileProps = {
 
 const styles = StyleSheet.create({
   wrapper: {
-    ...StyleSheet.absoluteFillObject,
+    ...pinStyles.all,
     zIndex: 2,
   },
 });
@@ -66,7 +67,7 @@ const SparklineInteractiveDottedLine = memo(
 
     const maskStyles = useMemo(() => {
       return {
-        ...StyleSheet.absoluteFillObject,
+        ...pinStyles.all,
         height: dottedLineHeight,
         width: chartWidth,
         top: showHoverDate ? 0 : -SparklineInteractiveMinMaxLabelHeight,

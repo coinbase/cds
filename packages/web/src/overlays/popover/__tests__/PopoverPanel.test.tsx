@@ -2,9 +2,12 @@ import { createRef } from 'react';
 import useMeasure from 'react-use-measure';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { MediaQueryProvider } from '../../../system/MediaQueryProvider';
+import { media } from '../../../styles/media';
+import { getStyles } from '../../../styles/styleProps';
+import { ComponentConfigProvider } from '../../../system/ComponentConfigProvider';
+import { MediaQueryContext, MediaQueryProvider } from '../../../system/MediaQueryProvider';
 import { DefaultThemeProvider } from '../../../utils/test';
-import { PopoverPanel, type PopoverPanelRef } from '../PopoverPanel';
+import { PopoverPanel, type PopoverPanelProps, type PopoverPanelRef } from '../PopoverPanel';
 
 jest.mock('react-use-measure');
 const mockUseMeasure = (mocks: Partial<ReturnType<typeof useMeasure>>) => {
@@ -48,6 +51,44 @@ describe('PopoverPanel', () => {
     fireEvent.click(screen.getByTestId(triggerTestID));
     expect(await screen.findByText('Panel body')).toBeInTheDocument();
   });
+
+  it.each(['floating', 'mobile modal'] as const)(
+    'applies configured surface tokens and local overrides to the %s panel',
+    async (layout) => {
+      const isPhone = layout === 'mobile modal';
+      const config = {
+        PopoverPanel: { panelBackground: 'bgElevation2', panelBorderRadius: 500 },
+      } as const;
+      const renderPanel = (panelProps?: Pick<PopoverPanelProps, 'panelBorderRadius'>) => (
+        <MediaQueryContext.Provider
+          value={{
+            getSnapshot: (query) => isPhone && query === media.phone,
+            getServerSnapshot: () => false,
+            subscribe: () => () => {},
+          }}
+        >
+          <DefaultThemeProvider>
+            <ComponentConfigProvider value={config}>
+              <PopoverPanel enableMobileModal content={<div>Panel body</div>} {...panelProps}>
+                <button type="button">Open</button>
+              </PopoverPanel>
+            </ComponentConfigProvider>
+          </DefaultThemeProvider>
+        </MediaQueryContext.Provider>
+      );
+
+      const { rerender } = render(renderPanel());
+      fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+      const panel = (await screen.findByText('Panel body')).closest('[role="dialog"]');
+      expect(panel).toHaveClass(
+        getStyles({ background: 'bgElevation2', borderRadius: 500, elevation: 2 }).className,
+      );
+
+      rerender(renderPanel({ panelBorderRadius: 600 }));
+      expect(panel).toHaveClass(getStyles({ borderRadius: 600 }).className);
+      expect(panel).not.toHaveClass(getStyles({ borderRadius: 500 }).className);
+    },
+  );
 
   it('closes when ref.closePopover is called', async () => {
     const panelRef = createRef<PopoverPanelRef>();

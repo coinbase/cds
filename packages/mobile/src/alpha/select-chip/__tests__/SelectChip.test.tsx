@@ -2,9 +2,9 @@ import React from 'react';
 import { View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { DefaultThemeProvider, treeHasStyleProp } from '../../../utils/testHelpers';
-import { defaultTheme } from '../../../themes/defaultTheme';
 import { ComponentConfigProvider } from '../../../system/ComponentConfigProvider';
+import { defaultTheme } from '../../../themes/defaultTheme';
+import { DefaultThemeProvider, treeHasStyleProp } from '../../../utils/testHelpers';
 import type { SelectOption, SelectOptionGroup } from '../../select/Select';
 import type { SelectChipProps } from '../SelectChip';
 import { SelectChip } from '../SelectChip';
@@ -256,6 +256,21 @@ describe('SelectChip', () => {
       expect(screen.getByText('Option 1')).toHaveStyle({
         color: defaultTheme.lightColor.fgPositive,
       });
+    });
+
+    it('preserves the control when selecting and clearing a value', () => {
+      const { rerender } = render(<SelectChip {...defaultProps} />, {
+        wrapper: DefaultThemeProvider,
+      });
+      const control = getSelectChipControl();
+
+      rerender(<SelectChip {...defaultProps} value="option1" />);
+      expect(getSelectChipControl()).toBe(control);
+      expect(screen.getByText('Option 1')).toBeOnTheScreen();
+
+      rerender(<SelectChip {...defaultProps} value={null} />);
+      expect(getSelectChipControl()).toBe(control);
+      expect(screen.getByText('Select an option')).toBeOnTheScreen();
     });
 
     it('opens dropdown when pressed', () => {

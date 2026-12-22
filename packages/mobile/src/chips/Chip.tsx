@@ -1,12 +1,13 @@
-import React, { Fragment, memo, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import type { View } from 'react-native';
 import { chipMaxWidth } from '@coinbase/cds-common/tokens/chip';
 
 import { useComponentConfig } from '../hooks/useComponentConfig';
+import { useTheme } from '../hooks/useTheme';
 import { Box } from '../layout/Box';
 import { HStack } from '../layout/HStack';
 import { Pressable } from '../system/Pressable';
-import { InvertedThemeProvider } from '../system/ThemeProvider';
+import { ThemeProvider } from '../system/ThemeProvider';
 import { Text } from '../typography/Text';
 
 import type { ChipProps, ChipSize } from './ChipProps';
@@ -78,7 +79,12 @@ export const Chip = memo(function Chip({
   const hasActiveColorOverrides = activeBackground !== undefined || activeColor !== undefined;
   const activeUsesThemeInversion = active && !hasActiveColorOverrides;
   const shouldInvert = Boolean(invertColorScheme ?? inverted) || activeUsesThemeInversion;
-  const WrapperComponent = shouldInvert ? InvertedThemeProvider : Fragment;
+  // Update the scheme without replacing the provider or remounting the chip.
+  const theme = useTheme();
+  const inverseColorScheme = theme.activeColorScheme === 'dark' ? 'light' : 'dark';
+  const hasInverseColors = inverseColorScheme === 'dark' ? theme.darkColor : theme.lightColor;
+  const activeColorScheme =
+    shouldInvert && hasInverseColors ? inverseColorScheme : theme.activeColorScheme;
 
   const resolvedBackground =
     active && activeBackground !== undefined ? activeBackground : background;
@@ -126,7 +132,7 @@ export const Chip = memo(function Chip({
   );
 
   return (
-    <WrapperComponent>
+    <ThemeProvider activeColorScheme={activeColorScheme} theme={theme}>
       {onPress ? (
         <Pressable onPress={onPress} {...containerProps} {...props}>
           {content}
@@ -136,6 +142,6 @@ export const Chip = memo(function Chip({
           {content}
         </HStack>
       )}
-    </WrapperComponent>
+    </ThemeProvider>
   );
 });
