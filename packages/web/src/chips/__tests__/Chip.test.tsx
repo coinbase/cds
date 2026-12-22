@@ -99,6 +99,18 @@ describe('Chip', () => {
     expect(chip.firstElementChild).toHaveStyle('padding: 10px');
   });
 
+  it('renders an inactive chip directly in its layout container', () => {
+    render(
+      <ThemeProvider activeColorScheme="light" theme={defaultTheme}>
+        <div data-testid="layout">
+          <Chip testID={testID}>USD</Chip>
+        </div>
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByTestId(testID).parentElement).toBe(screen.getByTestId('layout'));
+  });
+
   it('renders inactive colors by default', () => {
     render(<ChipWithNodes />);
 

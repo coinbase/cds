@@ -1,6 +1,7 @@
 import React, { createContext, forwardRef, memo, useContext, useMemo } from 'react';
 import { getSelectChipActive } from '@coinbase/cds-common/chips/getSelectChipActive';
 
+import { ChipThemeStabilityContext } from '../../chips/ChipThemeStabilityContext';
 import { useComponentConfig } from '../../hooks/useComponentConfig';
 import { Select, type SelectRef } from '../select/Select';
 import type { SelectControlProps, SelectProps, SelectType } from '../select/types';
@@ -43,13 +44,15 @@ const WrappedSelectChipControl = memo(
     ) => {
       const chipProps = useContext(SelectChipControlContext);
       return (
-        <SelectChipControl
-          {...({ ...controlProps, ...chipProps } as SelectChipControlProps<
-            Type,
-            SelectOptionValue
-          >)}
-          ref={ref}
-        />
+        <ChipThemeStabilityContext.Provider value>
+          <SelectChipControl
+            {...({ ...controlProps, ...chipProps } as SelectChipControlProps<
+              Type,
+              SelectOptionValue
+            >)}
+            ref={ref}
+          />
+        </ChipThemeStabilityContext.Provider>
       );
     },
   ),
