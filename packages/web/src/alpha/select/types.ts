@@ -297,6 +297,12 @@ export type SelectDropdownProps<
      * @default 252
      */
     maxHeight?: number;
+    /** Background color token for the dropdown panel surface. */
+    panelBackground?: BoxProps<BoxDefaultElement>['background'];
+    /** Border radius token for the dropdown panel surface.
+     * @default 400
+     */
+    panelBorderRadius?: BoxProps<BoxDefaultElement>['borderRadius'];
     /** Whether the dropdown is disabled */
     disabled?: boolean;
     /** Label for the "Select All" option in multi-select mode */
@@ -556,6 +562,8 @@ export type SelectBaseProps<
     | 'clearAllLabel'
     | 'hideSelectAll'
     | 'accessibilityRoles'
+    | 'panelBackground'
+    | 'panelBorderRadius'
   > & {
     /** Whether the select allows single or multiple selections */
     type?: Type;

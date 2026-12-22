@@ -128,6 +128,10 @@ function OverlayAndPlacementExample() {
 }
 ```
 
+## Panel appearance
+
+Set `panelBackground` and `panelBorderRadius` to style the panel surface without changing the trigger. Both props can be set as `PopoverPanel` defaults in `ComponentConfigProvider`; props passed to an individual panel override those defaults. The props work for both floating panels and panels rendered inside a modal.
+
 ## Panel sizing
 
 By default, the panel content uses the same width as the trigger. Set `panelWidth`, `minPanelWidth`, `maxPanelWidth`, and `maxPanelHeight` when you need different constraints. The default max height is exported as `POPOVER_PANEL_MAX_HEIGHT`.
