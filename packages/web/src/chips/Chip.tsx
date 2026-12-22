@@ -1,16 +1,17 @@
-import { forwardRef, Fragment, memo, useMemo } from 'react';
+import { forwardRef, memo, useMemo } from 'react';
 import { curves, durations } from '@coinbase/cds-common/motion/tokens';
 import { CHIP_SIZES, chipMaxWidth } from '@coinbase/cds-common/tokens/chip';
 import { css } from '@linaria/core';
 
 import { cx } from '../cx';
 import { useComponentConfig } from '../hooks/useComponentConfig';
+import { useTheme } from '../hooks/useTheme';
 import { Box } from '../layout/Box';
 import type { HStackProps } from '../layout/HStack';
 import { HStack } from '../layout/HStack';
 import type { PressableProps } from '../system/Pressable';
 import { Pressable } from '../system/Pressable';
-import { InvertedThemeProvider } from '../system/ThemeProvider';
+import { ThemeProvider } from '../system/ThemeProvider';
 import { Text } from '../typography/Text';
 
 import type { ChipProps, ChipSize } from './ChipProps';
@@ -79,7 +80,12 @@ export const Chip = memo(
     const hasActiveColorOverrides = activeBackground !== undefined || activeColor !== undefined;
     const activeUsesThemeInversion = active && !hasActiveColorOverrides;
     const shouldInvert = Boolean(invertColorScheme ?? inverted) || activeUsesThemeInversion;
-    const WrapperComponent = shouldInvert ? InvertedThemeProvider : Fragment;
+    // Update the scheme without replacing the provider or remounting the chip.
+    const theme = useTheme();
+    const inverseColorScheme = theme.activeColorScheme === 'dark' ? 'light' : 'dark';
+    const hasInverseColors = inverseColorScheme === 'dark' ? theme.darkColor : theme.lightColor;
+    const activeColorScheme =
+      shouldInvert && hasInverseColors ? inverseColorScheme : theme.activeColorScheme;
 
     const resolvedBackground =
       active && activeBackground !== undefined ? activeBackground : background;
@@ -150,7 +156,11 @@ export const Chip = memo(
     ]);
 
     return (
-      <WrapperComponent {...(shouldInvert && inverted ? { display: 'content' } : {})}>
+      <ThemeProvider
+        activeColorScheme={activeColorScheme}
+        display={!shouldInvert ? 'contents' : inverted ? 'content' : undefined}
+        theme={theme}
+      >
         {onClick ? (
           <Pressable
             ref={ref as React.ForwardedRef<HTMLButtonElement>}
@@ -169,7 +179,7 @@ export const Chip = memo(
             {content}
           </HStack>
         )}
-      </WrapperComponent>
+      </ThemeProvider>
     );
   }),
 );

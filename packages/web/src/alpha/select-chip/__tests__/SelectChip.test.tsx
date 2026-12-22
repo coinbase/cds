@@ -3,11 +3,11 @@ import { renderA11y } from '@coinbase/cds-web-utils/jest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { DefaultThemeProvider } from '../../../utils/test';
-import { defaultTheme } from '../../../themes/defaultTheme';
 import { ComponentConfigProvider } from '../../../system';
+import { defaultTheme } from '../../../themes/defaultTheme';
+import { DefaultThemeProvider } from '../../../utils/test';
 import type { SelectOption } from '../../select/types';
-import type { SelectChipProps } from '../SelectChip';
+import type { SelectChipBaseProps, SelectChipProps } from '../SelectChip';
 import { SelectChip } from '../SelectChip';
 
 jest.mock('../../../overlays/Portal', () => ({
@@ -274,6 +274,70 @@ describe('SelectChip', () => {
       expect(chip).toHaveStyle({ backgroundColor: 'var(--color-bgPositive)' });
       expect(screen.getByText('Option 1')).toHaveStyle({ color: 'var(--color-fgPositive)' });
       expectNonInvertedChip(chip);
+    });
+
+    it('preserves the focused control when selection changes toggle theme inversion', async () => {
+      const { rerender } = render(<SelectChip {...defaultProps} />, {
+        wrapper: DefaultThemeProvider,
+      });
+      const control = getSelectChipControl();
+      await userEvent.setup().tab();
+
+      for (const value of ['option1', 'option2', null] as const) {
+        rerender(<SelectChip {...defaultProps} value={value} />);
+        expect(getSelectChipControl()).toBe(control);
+        expect(control).toHaveFocus();
+        expect(control.parentElement).toHaveClass(value === null ? 'light' : 'dark');
+      }
+    });
+
+    it('updates state-aware config styles without replacing the focused control', async () => {
+      const resolveConfig = jest.fn((props: SelectChipBaseProps) =>
+        props.active
+          ? ({
+              activeBackground: 'bgPositive',
+              activeColor: 'fgPositive',
+              borderWidth: 100,
+              borderColor: 'bgPositive',
+            } as const)
+          : ({
+              background: 'bg',
+              color: 'fgMuted',
+              borderWidth: 100,
+              borderColor: 'bgLine',
+            } as const),
+      );
+      const wrapper = ({ children }: { children: React.ReactNode }) => (
+        <DefaultThemeProvider>
+          <ComponentConfigProvider value={{ SelectChip: resolveConfig }}>
+            {children}
+          </ComponentConfigProvider>
+        </DefaultThemeProvider>
+      );
+      const { rerender } = render(<SelectChip {...defaultProps} />, { wrapper });
+      const control = getSelectChipControl();
+      await userEvent.setup().tab();
+
+      for (const [value, label] of [
+        [null, 'Select an option'],
+        ['option1', 'Option 1'],
+        ['option2', 'Option 2'],
+        [null, 'Select an option'],
+      ] as const) {
+        rerender(<SelectChip {...defaultProps} value={value} />);
+        expect(getSelectChipControl()).toBe(control);
+        expect(control).toHaveFocus();
+        expect(resolveConfig).toHaveBeenLastCalledWith(
+          expect.objectContaining({ active: value !== null }),
+        );
+        expect(control).toHaveStyle({
+          backgroundColor: value === null ? 'var(--color-bg)' : 'var(--color-bgPositive)',
+          borderColor: value === null ? 'var(--color-bgLine)' : 'var(--color-bgPositive)',
+        });
+        expect(screen.getByText(label)).toHaveStyle({
+          color: value === null ? 'var(--color-fgMuted)' : 'var(--color-fgPositive)',
+        });
+      }
     });
 
     it('opens dropdown when clicked', async () => {
