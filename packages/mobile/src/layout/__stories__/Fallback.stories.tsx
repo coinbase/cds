@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { Button } from '../../buttons/Button';
+import { Chip } from '../../chips/Chip';
 import { Example, ExampleScreen } from '../../examples/ExampleScreen';
 import { Box } from '../Box';
 import { Fallback } from '../Fallback';
@@ -82,6 +84,15 @@ const FallbackScreen = () => {
             />
           </VStack>
         </Box>
+      </Example>
+
+      <Example title="Pill">
+        <VStack gap={1}>
+          <Fallback height={56} shape="pill" width="100%" />
+          <Button block>Button</Button>
+          <Fallback height={40} shape="pill" width={120} />
+          <Chip>Chip</Chip>
+        </VStack>
       </Example>
     </ExampleScreen>
   );

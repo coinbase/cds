@@ -23,10 +23,11 @@ For text loading states, use [TextFallback](/components/typography/Text/) instea
 The shape of the fallback can further be customized with the `shape` prop.
 
 ```jsx
-<HStack gap={1}>
+<HStack gap={1} flexWrap="wrap">
   <Fallback width={50} height={50} shape="square" />
   <Fallback width={50} height={50} shape="squircle" />
   <Fallback width={50} height={50} shape="circle" />
+  <Fallback width={150} height={56} shape="pill" />
 </HStack>
 ```
 

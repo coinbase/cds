@@ -7,3 +7,5 @@ export const shapeBorderRadius: Record<Shape, number> = {
   rectangle: 0,
   hexagon: 0,
 };
+
+export const fallbackPillBorderRadius = 1e5;
