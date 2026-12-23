@@ -77,7 +77,12 @@
     "react-helmet-async": "^2.0.5",
     "minimatch": "^10.2.4",
     "tar": "^7.5.12",
-    "@xmldom/xmldom": "^0.8.15"
+    "@xmldom/xmldom": "^0.8.15",
+    "node-forge": "^1.4.1",
+    "websocket-driver": "^0.8.3",
+    "postcss": "^8.5.23",
+    "http-cache-semantics": "^4.3.0",
+    "parse5": "^8.1.1"
   },
   "resolutionComments": {
     "@types/react": "Forces a single version across all packages to prevent dual React types. Without this, dependencies like @docusaurus/types resolve a nested @types/react@18 which conflicts with React 19 types.",
@@ -92,7 +97,12 @@
     "react-helmet-async": "Working around Nx graph resolution issue",
     "minimatch": "Request from Coinbase Security team to fix security vulnerability",
     "tar": "Request from Coinbase Security team to fix security vulnerability",
-    "@xmldom/xmldom": "Request from Coinbase Security team to fix security vulnerability. 0.8.15 carries the backported fixes for the 0.7/0.8 lines used by @expo/plist and svg2ttf."
+    "@xmldom/xmldom": "Request from Coinbase Security team to fix security vulnerability. 0.8.15 carries the backported fixes for the 0.7/0.8 lines used by @expo/plist and svg2ttf.",
+    "node-forge": "Minimum fixed version requested by Coinbase Security.",
+    "websocket-driver": "Minimum fixed version requested by Coinbase Security; SockJS still requests 0.7.x.",
+    "postcss": "Minimum fixed version requested by Coinbase Security; Expo Metro still requests 8.4.x.",
+    "http-cache-semantics": "Minimum fixed version requested by Coinbase Security.",
+    "parse5": "Minimum fixed version requested by Coinbase Security; Node 22 can load the ESM-only 8.x release from CommonJS consumers."
   },
   "workspaces": [
     "actions/*",
