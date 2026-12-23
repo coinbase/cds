@@ -76,4 +76,12 @@ describe('useFallbackShape()', () => {
 
     expect(result.current).toEqual({ borderRadius: 8, width: 100 });
   });
+
+  it.each([100, '100%'])('returns pill shape without randomizing width %p', (baseWidth) => {
+    const { result } = renderHook(() => {
+      return useFallbackShape('pill', baseWidth);
+    });
+
+    expect(result.current).toEqual({ borderRadius: 1e5, width: baseWidth });
+  });
 });

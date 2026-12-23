@@ -1,3 +1,5 @@
+import { Button } from '../../buttons/Button';
+import { Chip } from '../../chips/Chip';
 import { Text } from '../../typography/Text';
 import { Fallback } from '../Fallback';
 import { VStack } from '../VStack';
@@ -42,6 +44,17 @@ export const RectangleWidthVariants = () => {
         .map((_, i) => (
           <Fallback height={20} rectWidthVariant={i} width={100} />
         ))}
+    </VStack>
+  );
+};
+
+export const Pill = () => {
+  return (
+    <VStack gap={2} width={320}>
+      <Fallback height={56} shape="pill" width="100%" />
+      <Button block>Button</Button>
+      <Fallback height={40} shape="pill" width={120} />
+      <Chip>Chip</Chip>
     </VStack>
   );
 };

@@ -3,7 +3,7 @@ import {
   useFallbackShape,
   type UseFallbackShapeOptions,
 } from '@coinbase/cds-common/hooks/useFallbackShape';
-import type { Shape } from '@coinbase/cds-common/types/Shape';
+import type { FallbackShape } from '@coinbase/cds-common/types/Shape';
 import { css } from '@linaria/core';
 
 import type { Polymorphic } from '../core/polymorphism';
@@ -68,7 +68,7 @@ export type FallbackBaseProps = Polymorphic.ExtendableProps<
     /**
      * @default rectangle
      */
-    shape?: Shape;
+    shape?: FallbackShape;
     /** Disables randomization of rectangle shape width. */
     disableRandomRectWidth?: boolean;
     /**

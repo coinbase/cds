@@ -4,7 +4,7 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import type { DimensionValue, ViewStyle } from 'react-native';
 import type { UseFallbackShapeOptions } from '@coinbase/cds-common/hooks/useFallbackShape';
 import { useFallbackShape } from '@coinbase/cds-common/hooks/useFallbackShape';
-import type { Shape } from '@coinbase/cds-common/types/Shape';
+import type { FallbackShape } from '@coinbase/cds-common/types/Shape';
 
 import { LinearGradient } from '../gradients/LinearGradient';
 import { useComponentConfig } from '../hooks/useComponentConfig';
@@ -19,7 +19,7 @@ export type FallbackBaseProps = {
   /**
    * @default rectangle
    */
-  shape?: Shape;
+  shape?: FallbackShape;
   width: DimensionValue;
   /** Disables randomization of rectangle shape width. */
   disableRandomRectWidth?: boolean;
