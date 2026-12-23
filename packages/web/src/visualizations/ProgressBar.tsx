@@ -35,6 +35,10 @@ export type ProgressBaseProps = SharedProps &
      */
     color?: ThemeVars.Color;
     /**
+     * Toggle used to show an indeterminate progress bar. When true, `progress` sets the width of the sweeping segment (defaulting to 0.4), `color` defaults to `fgMuted`, and the animation callbacks are ignored.
+     */
+    indeterminate?: boolean;
+    /**
      * Callback fired when the progress animation ends.
      */
     onAnimationEnd?: () => void;
@@ -69,17 +73,56 @@ const boxCss = css`
   contain: content;
 `;
 
+const indeterminateSegmentRatioVar = '--progressBar-segmentRatio';
+
+const indeterminateCss = css`
+  animation: progressBarIndeterminateSweep 1500ms ease-in-out infinite;
+
+  @keyframes progressBarIndeterminateSweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(calc(100% / var(--progressBar-segmentRatio)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: translateX(calc((100% / var(--progressBar-segmentRatio) - 100%) / 2));
+  }
+`;
+
+const indeterminateRtlCss = css`
+  animation-name: progressBarIndeterminateSweepRtl;
+
+  @keyframes progressBarIndeterminateSweepRtl {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(calc(-100% / var(--progressBar-segmentRatio)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: translateX(calc((100% - 100% / var(--progressBar-segmentRatio)) / 2));
+  }
+`;
+
 export const ProgressBar = memo(
   forwardRef((_props: ProgressBarProps, forwardedRef: React.ForwardedRef<HTMLDivElement>) => {
     const mergedProps = useComponentConfig('ProgressBar', _props);
     const {
+      indeterminate,
       weight = 'normal',
-      progress = 0,
-      color = 'bgPrimary',
+      progress = indeterminate ? 0.4 : 0,
+      color = indeterminate ? 'fgMuted' : 'bgPrimary',
       disabled,
       disableAnimateOnMount,
       testID,
-      accessibilityLabel,
+      accessibilityLabel = indeterminate ? 'Loading' : undefined,
       style,
       styles,
       className,
@@ -111,9 +154,9 @@ export const ProgressBar = memo(
         ref={forwardedRef}
         accessibilityLabel={accessibilityLabel}
         alignItems="center"
-        aria-valuemax={100}
-        aria-valuemin={0}
-        aria-valuenow={progress * 100}
+        {...(indeterminate
+          ? {}
+          : { 'aria-valuemax': 100, 'aria-valuemin': 0, 'aria-valuenow': progress * 100 })}
         background="bgLine"
         borderRadius={200}
         className={cx(boxCss, className, classNames?.root)}
@@ -126,25 +169,44 @@ export const ProgressBar = memo(
         style={{ ...style, ...styles?.root }}
         testID={testID}
       >
-        <MotionBox
-          alignItems="center"
-          animate={motionProps.animate}
-          background={disabled ? 'bgLineHeavy' : color}
-          borderRadius={200}
-          className={classNames?.progress}
-          flexGrow={0}
-          flexShrink={0}
-          height="100%"
-          initial={motionProps.initial}
-          justifyContent="flex-start"
-          onAnimationComplete={onAnimationEnd}
-          onAnimationStart={onAnimationStart}
-          opacity={disableAnimateOnMount ? 1 : 0}
-          style={{ ...motionProps.style, ...styles?.progress }}
-          testID="cds-progress-bar"
-          transition={motionProps.transition}
-          width="100%"
-        />
+        {indeterminate ? (
+          <Box
+            background={disabled ? 'bgLineHeavy' : color}
+            borderRadius={200}
+            className={cx(indeterminateCss, isRtl() && indeterminateRtlCss, classNames?.progress)}
+            flexGrow={0}
+            flexShrink={0}
+            height="100%"
+            style={
+              {
+                [indeterminateSegmentRatioVar]: progress,
+                ...styles?.progress,
+              } as React.CSSProperties
+            }
+            testID="cds-progress-bar"
+            width={`${progress * 100}%`}
+          />
+        ) : (
+          <MotionBox
+            alignItems="center"
+            animate={motionProps.animate}
+            background={disabled ? 'bgLineHeavy' : color}
+            borderRadius={200}
+            className={classNames?.progress}
+            flexGrow={0}
+            flexShrink={0}
+            height="100%"
+            initial={motionProps.initial}
+            justifyContent="flex-start"
+            onAnimationComplete={onAnimationEnd}
+            onAnimationStart={onAnimationStart}
+            opacity={disableAnimateOnMount ? 1 : 0}
+            style={{ ...motionProps.style, ...styles?.progress }}
+            testID="cds-progress-bar"
+            transition={motionProps.transition}
+            width="100%"
+          />
+        )}
       </HStack>
     );
   }),

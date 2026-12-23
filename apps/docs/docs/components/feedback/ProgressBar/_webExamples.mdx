@@ -29,6 +29,22 @@
 </VStack>
 ```
 
+### Indeterminate
+
+Use the `indeterminate` prop when progress is unknown (e.g. loading). A segment sweeps across the track, and the accessibility label defaults to "Loading".
+
+When `indeterminate` is true, the default color is `fgMuted`; you can override `color` as needed. The `progress` prop controls the width of the segment rather than a completion percentage, and defaults to `0.4` (40% of the track).
+
+For users who prefer reduced motion, the segment holds still in the center of the track.
+
+```tsx live
+<VStack gap={2}>
+  <ProgressBar indeterminate />
+  <ProgressBar indeterminate progress={0.2} weight="heavy" />
+  <ProgressBar indeterminate color="bgPrimary" />
+</VStack>
+```
+
 ### Colors
 
 ```tsx live

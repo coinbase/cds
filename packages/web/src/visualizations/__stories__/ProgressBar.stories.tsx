@@ -494,3 +494,14 @@ export const CustomStylesWithLabels = () => {
   );
 };
 CustomStylesWithLabels.parameters = { percy: { enableJavaScript: true } };
+
+export const Indeterminate = () => {
+  return (
+    <VStack gap={2}>
+      <ProgressBar indeterminate />
+      <ProgressBar indeterminate color="bgPositive" weight="heavy" />
+      <ProgressBar indeterminate progress={0.2} />
+      <ProgressBar disabled indeterminate />
+    </VStack>
+  );
+};
