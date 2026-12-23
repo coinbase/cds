@@ -1,12 +1,14 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
+  Easing,
   I18nManager,
   type LayoutChangeEvent,
   type StyleProp,
   type View,
   type ViewStyle,
 } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import { animateProgressBaseSpec } from '@coinbase/cds-common/animation/progress';
 import type { ThemeVars } from '@coinbase/cds-common/core/theme';
 import type { SharedAccessibilityProps } from '@coinbase/cds-common/types/SharedAccessibilityProps';
@@ -40,6 +42,10 @@ export type ProgressBaseProps = SharedProps &
      */
     color?: ThemeVars.Color;
     /**
+     * Toggle used to show an indeterminate progress bar. When true, `progress` sets the width of the sweeping segment (defaulting to 0.4), `color` defaults to `fgMuted`, and the animation callbacks are ignored.
+     */
+    indeterminate?: boolean;
+    /**
      * Callback fired when the progress animation ends.
      */
     onAnimationEnd?: () => void;
@@ -60,6 +66,9 @@ export type ProgressBarProps = ProgressBaseProps & {
   };
 };
 
+const defaultIndeterminateSegmentRatio = 0.4;
+const indeterminateSweepDurationMs = 1500;
+
 export const ProgressBar = memo(
   ({
     ref: forwardedRef,
@@ -69,13 +78,14 @@ export const ProgressBar = memo(
   }) => {
     const mergedProps = useComponentConfig('ProgressBar', _props);
     const {
+      indeterminate,
       weight = 'normal',
-      progress = 0,
-      color = 'bgPrimary',
+      progress = indeterminate ? defaultIndeterminateSegmentRatio : 0,
+      color = indeterminate ? 'fgMuted' : 'bgPrimary',
       disabled,
       disableAnimateOnMount,
       testID,
-      accessibilityLabel,
+      accessibilityLabel = indeterminate ? 'Loading' : undefined,
       style,
       styles,
       onAnimationEnd,
@@ -86,9 +96,30 @@ export const ProgressBar = memo(
 
     const animatedProgress = useRef(new Animated.Value(disableAnimateOnMount ? progress : 0));
 
+    const sweepProgress = useRef(new Animated.Value(0));
+    const isReducedMotion = useReducedMotion();
+
     const [trackWidth, setTrackWidth] = useState<number>(-1);
+    const isSweeping = !!indeterminate && !isReducedMotion && trackWidth > 0;
+
     useEffect(() => {
-      if (trackWidth > -1) {
+      if (!isSweeping) return;
+      sweepProgress.current.setValue(0);
+      const sweep = Animated.loop(
+        Animated.timing(sweepProgress.current, {
+          toValue: 1,
+          duration: indeterminateSweepDurationMs,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+          isInteraction: false,
+        }),
+      );
+      sweep.start();
+      return () => sweep.stop();
+    }, [isSweeping]);
+
+    useEffect(() => {
+      if (!indeterminate && trackWidth > -1) {
         onAnimationStart?.();
 
         Animated.timing(
@@ -102,7 +133,7 @@ export const ProgressBar = memo(
           if (finished) onAnimationEnd?.();
         });
       }
-    }, [progress, trackWidth, onAnimationEnd, onAnimationStart]);
+    }, [indeterminate, progress, trackWidth, onAnimationEnd, onAnimationStart]);
 
     const handleLayout = useCallback((event: LayoutChangeEvent) => {
       setTrackWidth(event.nativeEvent.layout.width);
@@ -142,13 +173,38 @@ export const ProgressBar = memo(
       [trackWidth, styles?.progress],
     );
 
+    const indeterminateStyle = useMemo(() => {
+      const segmentWidth = Math.max(trackWidth, 0) * progress;
+      const sweepRange = I18nManager.isRTL
+        ? [trackWidth, -segmentWidth]
+        : [-segmentWidth, trackWidth];
+      return [
+        {
+          position: 'absolute' as const,
+          left: 0,
+          width: segmentWidth,
+          opacity: trackWidth > 0 ? 1 : 0,
+          transform: [
+            {
+              translateX: isSweeping
+                ? sweepProgress.current.interpolate({ inputRange: [0, 1], outputRange: sweepRange })
+                : (trackWidth - segmentWidth) / 2,
+            },
+          ],
+        },
+        styles?.progress,
+      ];
+    }, [isSweeping, trackWidth, progress, styles?.progress]);
+
     return (
       <HStack
         ref={forwardedRef}
         accessible
         accessibilityLabel={accessibilityLabel}
         accessibilityRole="progressbar"
-        accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
+        accessibilityValue={
+          indeterminate ? undefined : { min: 0, max: 100, now: Math.round(progress * 100) }
+        }
         alignItems="center"
         flexGrow={1}
         flexShrink={0}
@@ -167,10 +223,10 @@ export const ProgressBar = memo(
           justifyContent="center"
           style={[
             { backgroundColor: !disabled ? theme.color[color] : theme.color.bgLineHeavy },
-            progressStyle,
+            indeterminate ? indeterminateStyle : progressStyle,
           ]}
           testID="cds-progress-bar"
-          width="100%"
+          width={indeterminate ? undefined : '100%'}
         />
       </HStack>
     );

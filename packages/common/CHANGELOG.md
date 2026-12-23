@@ -1,3 +1,9 @@
+## 9.34.0 (2026-12-23)
+
+### 🚀 Features
+
+- Add `shape="pill"` to `Fallback` and `useFallbackShape` for fully rounded skeletons that match Button and Chip at numeric and percentage widths. Adds the `FallbackShape` type and `fallbackPillBorderRadius` token; the shared `Shape` type is unchanged.
+
 ## 9.33.0 (2026-12-22)
 
 ### 🚀 Features

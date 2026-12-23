@@ -1,3 +1,10 @@
+## 9.34.0 (2026-12-23)
+
+### 🚀 Features
+
+- Add `shape="pill"` to `Fallback` and `useFallbackShape` for fully rounded skeletons that match Button and Chip at numeric and percentage widths. Adds the `FallbackShape` type and `fallbackPillBorderRadius` token; the shared `Shape` type is unchanged.
+- Add `indeterminate` to `ProgressBar`. A segment sweeps across the track, `progress` sets the segment width (default 0.4), `color` defaults to `fgMuted` to match `ProgressCircle`, the animation callbacks are ignored, the accessibility label defaults to "Loading", and the segment stays centered when reduced motion is preferred.
+
 ## 9.33.0 (2026-12-22)
 
 ### 🚀 Features

@@ -53,6 +53,40 @@ describe('ProgressBar test', () => {
     ).toHaveNoViolations();
   });
 
+  it('passes accessibility when indeterminate', async () => {
+    expect(await renderA11y(<ProgressBar indeterminate />)).toHaveNoViolations();
+  });
+
+  it('renders an indeterminate bar without a progress value or animation callbacks', () => {
+    const onAnimationStart = jest.fn();
+
+    render(
+      <Box width="200">
+        <ProgressBar indeterminate onAnimationStart={onAnimationStart} />
+      </Box>,
+    );
+
+    const root = screen.getByRole('progressbar');
+    const segment = screen.getByTestId('cds-progress-bar');
+    expect(root).not.toHaveAttribute('aria-valuenow');
+    expect(root).toHaveAccessibleName('Loading');
+    expect(segment).toHaveStyle({ '--width': '40%' });
+    expect(segment.className).toContain('fgMuted');
+    expect(onAnimationStart).not.toHaveBeenCalled();
+  });
+
+  it('sizes the indeterminate segment from progress', () => {
+    render(
+      <Box width="200">
+        <ProgressBar indeterminate color="bgPrimary" progress={0.25} />
+      </Box>,
+    );
+
+    const segment = screen.getByTestId('cds-progress-bar');
+    expect(segment).toHaveStyle({ '--width': '25%' });
+    expect(segment.className).toContain('bgPrimary');
+  });
+
   it('places bar label in correct position if it flows off the left container', async () => {
     render(
       <Box width="200">

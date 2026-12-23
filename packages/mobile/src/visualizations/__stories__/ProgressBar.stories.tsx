@@ -362,6 +362,14 @@ const ProgressBarScreen = () => {
           )}
         </ProgressContainerWithButtons>
       </Example>
+      <Example title="Indeterminate">
+        <VStack gap={2}>
+          <ProgressBar indeterminate />
+          <ProgressBar indeterminate color="bgPositive" weight="heavy" />
+          <ProgressBar indeterminate progress={0.2} />
+          <ProgressBar disabled indeterminate />
+        </VStack>
+      </Example>
     </ExampleScreen>
   );
 };

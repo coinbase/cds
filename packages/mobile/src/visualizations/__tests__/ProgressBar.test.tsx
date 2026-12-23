@@ -15,6 +15,12 @@ jest.mock('@coinbase/cds-common/visualizations/useCounter', () => ({
   useCounter: ({ endNum }: UseCounterParams) => endNum,
 }));
 
+const mockUseReducedMotion = jest.fn(() => false);
+jest.mock('react-native-reanimated', () => ({
+  ...jest.requireActual('react-native-reanimated'),
+  useReducedMotion: () => mockUseReducedMotion(),
+}));
+
 function fireTextEvent(floatLabel: Parameters<typeof fireEvent>[0]) {
   fireEvent(floatLabel, 'layout', {
     nativeEvent: {
@@ -432,6 +438,65 @@ describe('ProgressBar test', () => {
     // Should show target percentage immediately, not animate from 0
     expect(screen.getAllByText('0%').length).toBeGreaterThan(0);
     expect(screen.getAllByText('50%').length).toBeGreaterThan(0);
+  });
+
+  it('renders an indeterminate bar without a progress value or animation callbacks', () => {
+    const onAnimationStart = jest.fn();
+
+    render(
+      <DefaultThemeProvider>
+        <Box width={200}>
+          <ProgressBar
+            indeterminate
+            onAnimationStart={onAnimationStart}
+            testID="mock-progress-bar"
+          />
+        </Box>
+      </DefaultThemeProvider>,
+    );
+
+    fireTextContainerEvent(screen.getByTestId('mock-progress-bar'));
+
+    const progressBar = screen.getByTestId('mock-progress-bar');
+    expect(progressBar.props.accessibilityValue).toBeUndefined();
+    expect(progressBar.props.accessibilityLabel).toBe('Loading');
+    expect(screen.getByTestId('cds-progress-bar')).toHaveStyle({ width: 80 });
+    expect(onAnimationStart).not.toHaveBeenCalled();
+    expect(progressBar).toBeAccessible();
+  });
+
+  it('sizes the indeterminate segment from progress', () => {
+    render(
+      <DefaultThemeProvider>
+        <Box width={200}>
+          <ProgressBar indeterminate progress={0.25} testID="mock-progress-bar" />
+        </Box>
+      </DefaultThemeProvider>,
+    );
+
+    fireTextContainerEvent(screen.getByTestId('mock-progress-bar'));
+
+    expect(screen.getByTestId('cds-progress-bar')).toHaveStyle({ width: 50 });
+  });
+
+  it('centers a static indeterminate segment when reduce motion is enabled', () => {
+    mockUseReducedMotion.mockReturnValue(true);
+
+    render(
+      <DefaultThemeProvider>
+        <Box width={200}>
+          <ProgressBar indeterminate testID="mock-progress-bar" />
+        </Box>
+      </DefaultThemeProvider>,
+    );
+
+    fireTextContainerEvent(screen.getByTestId('mock-progress-bar'));
+
+    expect(screen.getByTestId('cds-progress-bar')).toHaveStyle({
+      transform: [{ translateX: 60 }], // (200 - 200 * 0.4) / 2
+    });
+
+    mockUseReducedMotion.mockReturnValue(false);
   });
 
   it('skips mount animation when disableAnimateOnMount is true for ProgressBarWithFloatLabel', () => {
