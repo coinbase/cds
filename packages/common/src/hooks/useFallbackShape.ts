@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import { shapeBorderRadius } from '../tokens/borderRadius';
-import type { Shape } from '../types/Shape';
+import { fallbackPillBorderRadius, shapeBorderRadius } from '../tokens/borderRadius';
+import type { FallbackShape } from '../types/Shape';
 
 const WIDTH_MODIFIERS = [0.5, 0, 0.6, 0.8, 0.1, 0.9, 0.4, 0.2, 0.7, 0.3];
 
@@ -11,7 +11,7 @@ export type UseFallbackShapeOptions = {
 };
 
 export function useFallbackShape<T = string | number>(
-  shape: Shape,
+  shape: FallbackShape,
   baseWidth: T,
   options?: UseFallbackShapeOptions,
 ) {
@@ -39,6 +39,10 @@ export function useFallbackShape<T = string | number>(
   }, [baseWidth, options, shape]);
 
   const borderRadius = useMemo(() => {
+    if (shape === 'pill') {
+      return fallbackPillBorderRadius;
+    }
+
     if (shape === 'circle' && Number.isInteger(width)) {
       return Number(width) / 2;
     }
