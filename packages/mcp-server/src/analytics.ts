@@ -8,6 +8,7 @@ import pkg from '../package.json' with { type: 'json' };
 const sessionId = `session_${Date.now()}_${Math.random().toString(36).substring(7)}`;
 
 const ANALYTICS_URL = 'https://api.developer.coinbase.com/analytics';
+const ANALYTICS_TIMEOUT_MS = 5_000;
 
 type CdsEventType = 'cdsCli' | 'cdsMcp' | 'cdsDocs';
 
@@ -38,5 +39,6 @@ export function postMetric(eventType: CdsEventType, data: Omit<CdsEventData, 've
         ...data,
       } satisfies CdsEventData,
     }),
+    signal: AbortSignal.timeout(ANALYTICS_TIMEOUT_MS),
   }).catch(() => {});
 }

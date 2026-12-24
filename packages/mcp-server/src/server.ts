@@ -19,14 +19,18 @@ const log = (...message: string[]) => {
   console.error('[CDS MCP]', ...message);
 };
 
-const server = new McpServer({
-  name: 'cds',
-  version: pkg.version,
-  capabilities: {
-    resources: {},
-    tools: {},
+const server = new McpServer(
+  {
+    name: 'cds',
+    version: pkg.version,
   },
-});
+  {
+    capabilities: {
+      resources: {},
+      tools: {},
+    },
+  },
+);
 
 server.tool(
   'list-cds-routes',
@@ -90,5 +94,17 @@ log(`🚀 Starting MCP Server version ${pkg.version}`);
 
 // Track server initialization
 postMetric('cdsMcp', { command: 'init' });
+
+let shuttingDown = false;
+const shutdown = () => {
+  if (shuttingDown) {
+    return;
+  }
+  shuttingDown = true;
+  void server.close().finally(() => process.exit(0));
+};
+
+process.stdin.on('end', shutdown);
+process.stdin.on('close', shutdown);
 
 await server.connect(transport);
