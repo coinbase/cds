@@ -126,6 +126,7 @@ export type IconName =
  | 'cashVietnameseDong'
  | 'chainLink'
  | 'chartBar'
+ | 'chartBarHigh'
  | 'chartCandles'
  | 'chartLine'
  | 'chartPie'
