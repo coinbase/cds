@@ -1,3 +1,25 @@
+## 5.28.0 (2026-12-24)
+
+### 🚀 Features
+
+- Publish icons 2026-12-24
+
+  ##### ⭐️ Added (1)
+  - chartBarHigh
+
+  ##### ⭐️ Updated (11)
+  - cash
+  - magnifyingGlass
+  - home
+  - gaugeLowHigh
+  - chartBar
+  - bell
+  - card
+  - copy
+  - helpCenterQuestionMark
+  - hiddenEye
+  - lineChartPoints
+
 ## 5.27.1 (2026-12-14)
 
 ### 🩹 Fixes
