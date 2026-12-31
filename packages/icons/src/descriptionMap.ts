@@ -69,14 +69,12 @@ export const descriptionMap: Record<string, IconName[]> = {
     'chartPie',
     'chartCandles',
     'royalty',
-    'cash',
     'caret',
     'browser',
     'documentation',
     'settings',
     'astronautHelmet',
     'newsFeed',
-    'home',
     'sun',
     'pay',
     'defi',
@@ -84,9 +82,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'scanQrCode',
     'pencil',
     'cloud',
-    'bell',
     'interest',
-    'chartBar',
     'faces',
     'dashboard',
     'application',
@@ -94,12 +90,12 @@ export const descriptionMap: Record<string, IconName[]> = {
     'ghost',
     'activity',
     'drops',
-    'copy',
     'menu',
     'hamburger',
     'base',
     'walletLogo',
     'coinbaseOneLogo',
+    'chartBarHigh',
     'diamondIncentives',
     'spot',
     'history'
@@ -130,27 +126,24 @@ export const descriptionMap: Record<string, IconName[]> = {
     'comment',
     'chartPie',
     'chartCandles',
-    'cash',
     'caret',
     'browser',
     'documentation',
     'settings',
     'astronautHelmet',
     'newsFeed',
-    'home',
     'sun',
     'pay',
     'defi',
     'paymentCard',
     'scanQrCode',
-    'bell',
     'interest',
-    'chartBar',
     'faces',
     'dashboard',
     'application',
     'addPeople',
     'coinbaseOne',
+    'chartBarHigh',
     'spot',
     'history'
   ],
@@ -222,6 +215,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'chartVolume',
     'pyramid',
     'continuous',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -264,7 +258,6 @@ export const descriptionMap: Record<string, IconName[]> = {
     'ghost',
     'activity',
     'drops',
-    'copy',
     'diamondIncentives'
   ],
   'cloud': [
@@ -918,8 +911,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'arrowsHorizontal'
   ],
   'retrieve': [
-    'gab',
-    'cash'
+    'gab'
   ],
   'sell': [
     'gab',
@@ -1297,6 +1289,7 @@ export const descriptionMap: Record<string, IconName[]> = {
   ],
   'money': [
     'directDeposit',
+    'cash',
     'paymentCard',
     'cashRupee',
     'cashThaiBaht',
@@ -1335,7 +1328,6 @@ export const descriptionMap: Record<string, IconName[]> = {
   ],
   'pay': [
     'directDeposit',
-    'cash',
     'pay',
     'paymentCard',
     'nftOffer',
@@ -1531,6 +1523,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'api',
     'download',
     'dataMarketplaceProduct',
+    'chartBarHigh',
     'dataStack',
     'beaker',
     'allocation',
@@ -1544,6 +1537,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'chartBar',
     'chartVolume',
     'pyramid',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -1564,6 +1558,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'pyramid',
     'step9',
     'calculator',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -1575,6 +1570,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'chartVolume',
     'crossTrade',
     'pyramid',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -1589,6 +1585,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'crossTrade',
     'pyramid',
     'chartLine',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -1603,6 +1600,7 @@ export const descriptionMap: Record<string, IconName[]> = {
     'crossTrade',
     'pyramid',
     'chartLine',
+    'chartBarHigh',
     'portfolio',
     'spot'
   ],
@@ -1641,19 +1639,55 @@ export const descriptionMap: Record<string, IconName[]> = {
   '👑': [
     'royalty'
   ],
-  'wallet': [
-    'cash',
-    'walletLogo',
-    'walletProduct',
-    'payments',
-    'baseWallet',
-    'baseApps',
-    'baseSquare',
-    'baseTransact'
-  ],
   'cash': [
     'cash',
     'cashRupee'
+  ],
+  'currency': [
+    'cash',
+    'cashRupee',
+    'cashThaiBaht',
+    'currencies',
+    'cashVietnameseDong',
+    'cashUaeDirham',
+    'cashTurkishLira',
+    'cashSwissFranc',
+    'cashPhilippinePeso',
+    'bank',
+    'cashIndonesianRupiah',
+    'cashAustralianDollar',
+    'cashSingaporeDollar',
+    'cashCanadianDollar'
+  ],
+  'international': [
+    'cash',
+    'browser',
+    'cashRupee',
+    'globe',
+    'cashThaiBaht',
+    'cashVietnameseDong',
+    'cashUaeDirham',
+    'cashTurkishLira',
+    'cashSwissFranc',
+    'cashPhilippinePeso',
+    'cashIndonesianRupiah',
+    'cashAustralianDollar',
+    'cashSingaporeDollar',
+    'cashCanadianDollar',
+    'passport'
+  ],
+  '🪙': [
+    'cash',
+    'cashThaiBaht',
+    'cashVietnameseDong',
+    'cashUaeDirham',
+    'cashTurkishLira',
+    'cashSwissFranc',
+    'cashPhilippinePeso',
+    'cashIndonesianRupiah',
+    'cashAustralianDollar',
+    'cashSingaporeDollar',
+    'cashCanadianDollar'
   ],
   'see more': [
     'caret'
@@ -1693,22 +1727,6 @@ export const descriptionMap: Record<string, IconName[]> = {
   'earth': [
     'browser',
     'globe',
-    'passport'
-  ],
-  'international': [
-    'browser',
-    'cashRupee',
-    'globe',
-    'cashThaiBaht',
-    'cashVietnameseDong',
-    'cashUaeDirham',
-    'cashTurkishLira',
-    'cashSwissFranc',
-    'cashPhilippinePeso',
-    'cashIndonesianRupiah',
-    'cashAustralianDollar',
-    'cashSingaporeDollar',
-    'cashCanadianDollar',
     'passport'
   ],
   'continents': [
@@ -2172,7 +2190,8 @@ export const descriptionMap: Record<string, IconName[]> = {
   ],
   'chart bar': [
     'chartBar',
-    'chartVolume'
+    'chartVolume',
+    'chartBarHigh'
   ],
   'dashboard': [
     'dashboard'
@@ -2635,21 +2654,6 @@ export const descriptionMap: Record<string, IconName[]> = {
   ],
   '₹': [
     'cashRupee'
-  ],
-  'currency': [
-    'cashRupee',
-    'cashThaiBaht',
-    'currencies',
-    'cashVietnameseDong',
-    'cashUaeDirham',
-    'cashTurkishLira',
-    'cashSwissFranc',
-    'cashPhilippinePeso',
-    'bank',
-    'cashIndonesianRupiah',
-    'cashAustralianDollar',
-    'cashSingaporeDollar',
-    'cashCanadianDollar'
   ],
   'india': [
     'cashRupee'
@@ -3853,18 +3857,6 @@ export const descriptionMap: Record<string, IconName[]> = {
   '🇹🇭': [
     'cashThaiBaht'
   ],
-  '🪙': [
-    'cashThaiBaht',
-    'cashVietnameseDong',
-    'cashUaeDirham',
-    'cashTurkishLira',
-    'cashSwissFranc',
-    'cashPhilippinePeso',
-    'cashIndonesianRupiah',
-    'cashAustralianDollar',
-    'cashSingaporeDollar',
-    'cashCanadianDollar'
-  ],
   'face': [
     'faceScan'
   ],
@@ -5041,6 +5033,15 @@ export const descriptionMap: Record<string, IconName[]> = {
     'baseTransact',
     'creatorCoin',
     'baseVerification'
+  ],
+  'wallet': [
+    'walletLogo',
+    'walletProduct',
+    'payments',
+    'baseWallet',
+    'baseApps',
+    'baseSquare',
+    'baseTransact'
   ],
   'product': [
     'commerceProduct',
